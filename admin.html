@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Inbox — R2Y Global admin</title>
+  <meta name="theme-color" content="#150c06">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Readex+Pro:wght@400;500&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+  <!-- Sign in -->
+  <section class="adm-login" id="view-login" hidden>
+    <form class="adm-card" id="login-form">
+      <span class="logo-mark" aria-hidden="true"><b>R2Y<sup>®</sup></b><small>GLOBAL</small></span>
+      <h1>Message inbox</h1>
+      <p class="adm-muted" id="login-note">Sign in to read messages sent from the website.</p>
+      <div class="field">
+        <label for="pw">Admin password</label>
+        <input id="pw" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="adm-error" id="login-error" role="alert" hidden></p>
+      <button class="btn" type="submit" id="login-btn">Sign in</button>
+      <a class="adm-muted adm-small" href="/">Back to website</a>
+    </form>
+  </section>
+
+  <!-- Inbox -->
+  <section class="adm-app" id="view-app" hidden>
+    <header class="adm-top">
+      <a href="/" class="logo" aria-label="R2Y Global website"><span class="logo-mark"><b>R2Y<sup>®</sup></b><small>GLOBAL</small></span></a>
+      <h1>Messages</h1>
+      <div class="adm-top__actions">
+        <button class="adm-btn" type="button" id="btn-refresh">Refresh</button>
+        <button class="adm-btn" type="button" id="btn-export">Export CSV</button>
+        <button class="adm-btn" type="button" id="btn-logout">Sign out</button>
+      </div>
+    </header>
+
+    <div class="adm-banner" id="storage-banner" hidden>
+      Message storage isn’t connected, so new messages won’t be kept. In Vercel, open your project → Storage → connect <b>Upstash for Redis</b>, then redeploy.
+    </div>
+
+    <div class="adm-stats" id="stats"></div>
+
+    <div class="adm-toolbar">
+      <div class="adm-tabs" role="tablist" aria-label="Filter messages">
+        <button type="button" role="tab" data-tab="new" aria-selected="true">Unread <span></span></button>
+        <button type="button" role="tab" data-tab="inbox" aria-selected="false">All active <span></span></button>
+        <button type="button" role="tab" data-tab="archived" aria-selected="false">Archived <span></span></button>
+      </div>
+      <label class="adm-search"><span class="sr-only">Search messages</span><input type="search" id="search" placeholder="Search name, email, company, text…"></label>
+    </div>
+
+    <div class="adm-main">
+      <ul class="adm-list" id="list" aria-label="Messages"></ul>
+      <article class="adm-detail" id="detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <div class="adm-toast" id="toast" role="status" hidden></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
