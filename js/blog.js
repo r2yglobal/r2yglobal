@@ -61,6 +61,10 @@
     }
     const c = loc(p, R.lang);
     document.title = `${c.title} — R2Y Global`;
+    const canon = document.createElement('link');
+    canon.rel = 'canonical';
+    canon.href = 'https://r2yglobal.com' + link(p);
+    document.head.appendChild(canon);
     title.textContent = c.title;
     document.getElementById('a-meta').innerHTML = meta(R, p);
     const cover = document.getElementById('a-cover');

@@ -4,7 +4,7 @@
   "private": true,
   "description": "R2Y Global — sourcing, quality control and door-to-door shipping from Shenzhen, China.",
   "type": "commonjs",
-  "engines": { "node": ">=18" },
+  "engines": { "node": "24.x" },
   "scripts": {
     "dev": "python3 dev_server.py"
   }
