@@ -38,6 +38,7 @@ Do not edit those files by hand: the next build replaces them.
 - **Blog posts:** `js/blog-data.js` (copy an existing post object to add one)
 - **Email, phone, WhatsApp, map:** the `SITE` object at the top of `tools/site.mjs` (header and footer are there too)
 - **Colours and fonts:** the `:root` tokens at the top of `css/style.css`
+- **Picture descriptions (alt text):** `tools/alts.mjs`; every picture needs one
 - Photos come from Unsplash. Put your own photos in `assets/` and use `data-img="/assets/your-photo.jpg"`.
 
 ## Deploy on Vercel (via GitHub)

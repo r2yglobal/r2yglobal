@@ -1,5 +1,5 @@
 /* Writes every page of the site, in every language, with its text already inside.
-   Run after changing templates/, js/i18n.js, js/i18n-v2.js, js/blog-data.js, tools/site.mjs or any css/js file:
+   Run after changing templates/, js/i18n.js, js/i18n-v2.js, js/blog-data.js, tools/site.mjs, tools/alts.mjs or any css/js file:
 
      node tools/build.mjs
 
@@ -10,6 +10,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { ALTS } from './alts.mjs';
 import { ICONS, LANGS, PAGES, SERVICES, SITE, footer, header } from './site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -52,6 +53,11 @@ function fill(html, { lang, t, keepKeys }) {
     .replace(/ data-i18n-aria="([^"]+)"/g, (m, k) => `${keepKeys ? m : ''} aria-label="${esc(t(k))}"`)
     .replace(/(<span[^>]*? data-icon="(\w+)"[^>]*>)<\/span>/g, (m, open, k) => `${open}${ICONS[k]}</span>`)
     .replace(/<img data-img="([^"]+)" data-w="(\d+)"/g, (m, id, w) => `<img src="${esc(img(id, +w))}"`)
+    .replace(/<img src="([^"]+)" alt="[^"]*"/g, (m, src) => {
+      const id = (src.match(/unsplash\.com\/photo-([\w-]+)/) || [])[1] || src.split('?')[0];
+      if (!ALTS[id]) throw new Error(`Describe this picture in tools/alts.mjs: ${id}`);
+      return `<img src="${src}" alt="${esc(ALTS[id][CODES.indexOf(lang)])}"`;
+    })
     .replace(/(<a\b[^>]*?) href="(\/(?!assets|_vercel)[^"]*)"(?![^>]*hreflang)/g, (m, a, p) => {
       const [, path, rest] = p.match(/^([^#?]*)(.*)$/);
       return `${a} href="${local(path, lang)}${rest}"`;
@@ -90,6 +96,8 @@ function graph({ page, path, lang, t, post }) {
 
 function seo(o) {
   const { path, lang, title, desc, image = OG, post } = o, url = abs(path, lang);
+  if (title.length >= 70) throw new Error(`Title too long (${title.length}, keep it under 70): ${title}`);
+  if (desc.length > 160) throw new Error(`Description too long (${desc.length}, keep it within 160): ${desc}`);
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,
@@ -112,6 +120,7 @@ function seo(o) {
 }
 
 /* ---------------- Blog pieces ---------------- */
+const withName = (s) => (`${s} — ${SITE.name}`.length <= 65 ? `${s} — ${SITE.name}` : s); // search engines cut long titles
 const postPath = (p) => `/blog/${p.slug}`;
 const day = (d, lang) => `<time datetime="${d}">${new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`))}</time>`;
 const meta = (p, lang, t) => `<span class="tag">${esc(t(`cat.${p.cat}`))}</span>${day(p.date, lang)}<span>${p.read} ${esc(t('common.min'))}</span>`;
@@ -172,7 +181,7 @@ function render(tpl, o, parts = {}) {
     html = html.replace('  <script defer src="/js/contact.js">', `  <script>window.R2Y_T = ${JSON.stringify(strings).replace(/</g, '\\u003c')};</script>\n  <script defer src="/js/contact.js">`);
   }
   html = fill(html, { lang, t, keepKeys: o.notFound });
-  const left = html.match(/\{\{|<!--[\w-]+-->|data-site=|data-img=|undefined|href="#"/) || (!o.notFound && html.match(/data-i18n/));
+  const left = html.match(/\{\{|<!--[\w-]+-->|data-site=|data-img=|undefined|href="#"|<img(?![^>]* alt="[^"])/) || (!o.notFound && html.match(/data-i18n/));
   if (left) throw new Error(`${tpl} (${lang}): unfinished marker ${left[0]}`);
   return html;
 }
@@ -188,7 +197,7 @@ for (const lang of CODES) {
   }
   for (const post of POSTS) {
     const c = post[lang], path = postPath(post);
-    write(`${dir}blog/${post.slug}.html`, render('article', { page: 'blog', path, lang, t, post, title: `${c.title} — ${SITE.name}`, desc: c.excerpt, image: img(post.img, 1200, 630) }, articleParts(post, lang, t)));
+    write(`${dir}blog/${post.slug}.html`, render('article', { page: 'blog', path, lang, t, post, title: withName(c.title), desc: c.excerpt, image: img(post.img, 1200, 630) }, articleParts(post, lang, t)));
     map.push({ path, lang, date: post.date });
   }
 }

@@ -2,10 +2,10 @@
    Edit text here; pages reference keys with data-i18n="key". */
 window.R2Y_I18N = {
   en: {
-    'meta.home': "R2Y Global — Sourcing, quality control & door-to-door shipping from China",
-    'meta.home.d': "R2Y Global is a sourcing and trade company in Shenzhen, legally registered in Hong Kong. We find factories, inspect your goods and ship them door to door from China.",
+    'meta.home': "R2Y Global — China sourcing, quality control & shipping",
+    'meta.home.d': "Sourcing and trade company in Shenzhen, legally registered in Hong Kong. We find factories, inspect your goods and ship them door to door from China.",
     'meta.services': "China sourcing, inspection & shipping services — R2Y Global",
-    'meta.services.d': "Product sourcing, factory audits, quality control, customs documents, warehousing and sea, air, rail or express freight from China, including DDP door-to-door delivery.",
+    'meta.services.d': "Product sourcing, factory audits, quality control, customs documents, warehousing and sea, air, rail or express freight from China, up to DDP delivery.",
     'meta.about': "About R2Y Global — sourcing company in Shenzhen, China",
     'meta.about.d': "R2Y Global is a sourcing and trade company based in Shenzhen, China, and legally registered in Hong Kong. We support buyers in English, French and Arabic.",
     'meta.blog': "China sourcing & shipping guides — R2Y Global blog",
@@ -151,16 +151,16 @@ window.R2Y_I18N = {
   },
 
   fr: {
-    'meta.home': "R2Y Global — Sourcing, contrôle qualité et livraison porte-à-porte depuis la Chine",
-    'meta.home.d': "R2Y Global est une société de sourcing et de commerce à Shenzhen, légalement enregistrée à Hong Kong. Nous trouvons l’usine, contrôlons vos produits et les livrons depuis la Chine.",
+    'meta.home': "R2Y Global — Sourcing en Chine, contrôle qualité et livraison",
+    'meta.home.d': "Société de sourcing à Shenzhen, légalement enregistrée à Hong Kong. Nous trouvons l’usine, contrôlons vos produits et les livrons depuis la Chine.",
     'meta.services': "Sourcing, inspection et transport depuis la Chine — R2Y Global",
-    'meta.services.d': "Sourcing produit, audit d’usines, contrôle qualité, documents douaniers, entreposage et transport par mer, air, rail ou express depuis la Chine, avec livraison DDP porte-à-porte.",
+    'meta.services.d': "Sourcing produit, audit d’usines, contrôle qualité, douane, entreposage et transport par mer, air, rail ou express depuis la Chine, jusqu’au DDP.",
     'meta.about': "À propos de R2Y Global — société de sourcing à Shenzhen, en Chine",
-    'meta.about.d': "R2Y Global est une société de sourcing et de commerce basée à Shenzhen, en Chine, et légalement enregistrée à Hong Kong. Nous vous accompagnons en français, anglais et arabe.",
+    'meta.about.d': "Société de sourcing et de commerce basée à Shenzhen, en Chine, et légalement enregistrée à Hong Kong. Service en français, anglais et arabe.",
     'meta.blog': "Guides sourcing et transport depuis la Chine — Blog R2Y Global",
     'meta.blog.d': "Les conseils pratiques de notre équipe à Shenzhen : vérifier une usine, repérer les défauts de qualité, choisir un Incoterm et expédier depuis la Chine.",
     'meta.contact': "Contacter R2Y Global — devis de sourcing en Chine",
-    'meta.contact.d': "Demandez à R2Y Global un devis de sourcing, d’inspection ou de transport depuis la Chine. Écrivez-nous par e-mail, WhatsApp ou formulaire, en français, anglais ou arabe.",
+    'meta.contact.d': "Demandez un devis de sourcing, d’inspection ou de transport depuis la Chine, par e-mail, WhatsApp ou formulaire, en français, anglais ou arabe.",
     'meta.nf': "Page introuvable — R2Y Global",
 
     'nav.home': 'Accueil', 'nav.services': 'Services', 'nav.about': 'À propos', 'nav.blog': 'Blog', 'nav.contact': 'Contact',
@@ -300,7 +300,7 @@ window.R2Y_I18N = {
   },
 
   ar: {
-    'meta.home': "R2Y Global — التوريد ومراقبة الجودة والشحن من الباب إلى الباب من الصين",
+    'meta.home': "R2Y Global — التوريد من الصين ومراقبة الجودة والشحن",
     'meta.home.d': "R2Y Global شركة توريد وتجارة في شنتشن ومسجلة قانونيًا في هونغ كونغ. نجد المصنع المناسب ونفحص بضاعتك ونشحنها من الصين إلى بابك.",
     'meta.services': "خدمات التوريد والفحص والشحن من الصين — R2Y Global",
     'meta.services.d': "توريد المنتجات وتدقيق المصانع ومراقبة الجودة ومستندات الجمارك والتخزين والشحن البحري والجوي وبالقطار والسريع من الصين، مع التسليم إلى بابك بشرط DDP.",
