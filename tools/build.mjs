@@ -70,7 +70,8 @@ function fill(html, { lang, t, keepKeys }) {
 const ORG = { '@id': `${SITE.url}/#organization` };
 const abs = (path, lang) => SITE.url + local(path, lang);
 const organization = (lang) => ({
-  '@type': 'Organization', ...ORG, name: SITE.name, url: `${SITE.url}/`,
+  '@type': 'Organization', ...ORG, name: SITE.name, legalName: SITE.legalName,
+  identifier: { '@type': 'PropertyValue', propertyID: 'Hong Kong Business Registration Number', value: SITE.registration }, url: `${SITE.url}/`,
   logo: { '@type': 'ImageObject', url: `${SITE.url}/assets/r2y-logo.jpg`, width: 1179, height: 1165 },
   image: OG, description: DICT[lang]['meta.about.d'], email: SITE.email, telephone: SITE.phoneRaw,
   address: { '@type': 'PostalAddress', addressLocality: 'Shenzhen', addressRegion: 'Guangdong', addressCountry: 'CN' },

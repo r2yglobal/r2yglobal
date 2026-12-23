@@ -4,6 +4,8 @@
 export const SITE = {
   url: 'https://r2yglobal.com',
   name: 'R2Y Global',
+  legalName: 'R2Y GLOBAL LIMITED', // as printed on the Hong Kong business registration certificate
+  registration: '81973701', // also written in js/i18n.js: contact.legal and footer.legal
   email: 'contact@r2yglobal.com',
   phone: '+86 195 0527 5774',
   phoneRaw: '+8619505275774',

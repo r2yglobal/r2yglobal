@@ -128,7 +128,7 @@ window.R2Y_I18N = {
     'contact.title': 'Get in touch',
     'contact.lead': 'Tell us about your product, your quantities and where it needs to go. We reply within 24 hours.',
     'contact.direct': 'Reach us directly',
-    'contact.companyL': 'Legal registration', 'contact.legal': 'Registered company in Hong Kong', 'footer.legal': 'Shenzhen, China. Legally registered in Hong Kong.',
+    'contact.companyL': 'Legal registration', 'contact.legal': 'R2Y GLOBAL LIMITED, Hong Kong. Business Registration No. 81973701', 'footer.legal': 'R2Y GLOBAL LIMITED, registered in Hong Kong, No. 81973701. Office in Shenzhen, China.',
     'contact.office': 'Office', 'contact.address': 'Shenzhen, Guangdong, China',
     'contact.emailL': 'Email', 'contact.phoneL': 'Phone', 'contact.waL': 'WhatsApp', 'contact.hoursL': 'Working hours',
 
@@ -277,7 +277,7 @@ window.R2Y_I18N = {
     'contact.title': 'Contactez-nous',
     'contact.lead': 'Parlez-nous de votre produit, des quantités et de la destination. Nous répondons sous 24 heures.',
     'contact.direct': 'Nous joindre directement',
-    'contact.companyL': 'Enregistrement légal', 'contact.legal': 'Société enregistrée à Hong Kong', 'footer.legal': 'Shenzhen, Chine. Société légalement enregistrée à Hong Kong.',
+    'contact.companyL': 'Enregistrement légal', 'contact.legal': 'R2Y GLOBAL LIMITED, Hong Kong. N° d’enregistrement commercial : 81973701', 'footer.legal': 'R2Y GLOBAL LIMITED, enregistrée à Hong Kong, n° 81973701. Bureau à Shenzhen, en Chine.',
     'contact.office': 'Bureau', 'contact.address': 'Shenzhen, Guangdong, Chine',
     'contact.emailL': 'E-mail', 'contact.phoneL': 'Téléphone', 'contact.waL': 'WhatsApp', 'contact.hoursL': 'Horaires',
 
@@ -426,7 +426,7 @@ window.R2Y_I18N = {
     'contact.title': 'تواصل معنا',
     'contact.lead': 'أخبرنا عن منتجك والكميات ووجهة الشحن، ونرد عليك خلال 24 ساعة.',
     'contact.direct': 'تواصل مباشرة',
-    'contact.companyL': 'التسجيل القانوني', 'contact.legal': 'شركة مسجلة في هونغ كونغ', 'footer.legal': 'شنتشن، الصين. شركة مسجلة قانونيًا في هونغ كونغ.',
+    'contact.companyL': 'التسجيل القانوني', 'contact.legal': 'شركة R2Y GLOBAL LIMITED، هونغ كونغ. رقم التسجيل التجاري: 81973701', 'footer.legal': 'شركة R2Y GLOBAL LIMITED، مسجلة في هونغ كونغ برقم 81973701. المكتب في شنتشن، الصين.',
     'contact.office': 'المكتب', 'contact.address': 'شنتشن، قوانغدونغ، الصين',
     'contact.emailL': 'البريد الإلكتروني', 'contact.phoneL': 'الهاتف', 'contact.waL': 'واتساب', 'contact.hoursL': 'ساعات العمل',
 
