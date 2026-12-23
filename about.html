@@ -1,16 +1,27 @@
 <!doctype html>
-<html lang="en">
+<!-- Written by tools/build.mjs. Edit templates/ and js/i18n.js, not this file. -->
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.about">About us — R2Y Global</title>
-  <meta name="description" content="R2Y Global is a Shenzhen-based trade company, legally registered in Hong Kong: product sourcing, factory audits, quality control, import-export and door-to-door shipping from China.">
-  <meta property="og:title" content="About us — R2Y Global">
-  <meta property="og:image" content="https://r2yglobal.com/assets/r2y-logo.jpg">
+  <title>About R2Y Global — sourcing company in Shenzhen, China</title>
+  <meta name="description" content="R2Y Global is a sourcing and trade company based in Shenzhen, China, and legally registered in Hong Kong. We support buyers in English, French and Arabic.">
   <link rel="canonical" href="https://r2yglobal.com/about">
-  <meta property="og:url" content="https://r2yglobal.com/about">
+  <link rel="alternate" hreflang="en" href="https://r2yglobal.com/about">
+  <link rel="alternate" hreflang="fr" href="https://r2yglobal.com/fr/about">
+  <link rel="alternate" hreflang="ar" href="https://r2yglobal.com/ar/about">
+  <link rel="alternate" hreflang="x-default" href="https://r2yglobal.com/about">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="R2Y Global">
+  <meta property="og:title" content="About R2Y Global — sourcing company in Shenzhen, China">
+  <meta property="og:description" content="R2Y Global is a sourcing and trade company based in Shenzhen, China, and legally registered in Hong Kong. We support buyers in English, French and Arabic.">
+  <meta property="og:url" content="https://r2yglobal.com/about">
+  <meta property="og:image" content="https://r2yglobal.com/assets/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://r2yglobal.com/#organization","name":"R2Y Global","url":"https://r2yglobal.com/","logo":{"@type":"ImageObject","url":"https://r2yglobal.com/assets/r2y-logo.jpg","width":1179,"height":1165},"image":"https://r2yglobal.com/assets/og-home.jpg","description":"R2Y Global is a sourcing and trade company based in Shenzhen, China, and legally registered in Hong Kong. We support buyers in English, French and Arabic.","email":"contact@r2yglobal.com","telephone":"+8619505275774","address":{"@type":"PostalAddress","addressLocality":"Shenzhen","addressRegion":"Guangdong","addressCountry":"CN"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"contact@r2yglobal.com","telephone":"+8619505275774","availableLanguage":["en","fr","ar"]},"knowsAbout":["Product sourcing","Quality control","Import & export","Door-to-door shipping","Warehousing & consolidation","Samples & private label"]},{"@type":"AboutPage","name":"About R2Y Global","about":{"@id":"https://r2yglobal.com/#organization"},"url":"https://r2yglobal.com/about","inLanguage":"en","isPartOf":{"@id":"https://r2yglobal.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://r2yglobal.com/"},{"@type":"ListItem","position":2,"name":"About us","item":"https://r2yglobal.com/about"}]}]}</script>
   <meta name="theme-color" content="#150c06">
   <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/assets/favicon-96.png?v=3" type="image/png" sizes="96x96">
@@ -19,35 +30,45 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Readex+Pro:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=2">
-  <script src="/js/boot.js"></script>
+  <link rel="stylesheet" href="/css/style.css?v=de73933e">
+  <script src="/js/boot.js?v=559fb546"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body data-page="about">
-  <a class="skip" href="#main" data-i18n="common.skip">Skip to content</a>
-  <header id="site-header"></header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><b>R2Y<sup>®</sup></b><small>GLOBAL</small></span><span class="sr-only">R2Y Global</span></a>
+      <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/services">Services</a><a href="/about" aria-current="page">About us</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
+      <div class="header-tools">
+        <div class="lang" role="group" aria-label="Language"><a href="/about" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a><a href="/fr/about" data-lang="fr" hreflang="fr" lang="fr">FR</a><a href="/ar/about" data-lang="ar" hreflang="ar" lang="ar">ع</a></div>
+        <a class="btn" href="/contact">Get a quote</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
   <main id="main">
 
     <section class="page-hero">
       <div class="wrap">
-        <h1 data-hero-title data-i18n="about.title">About R2Y Global</h1>
-        <p class="lead" data-reveal data-i18n="about.lead"></p>
-        <div class="page-hero__media" data-parallax><img data-img="1494412574643-ff11b0a5c1c3" data-w="2000" alt="" fetchpriority="high"></div>
+        <h1 data-hero-title>About R2Y Global</h1>
+        <p class="lead" data-reveal>We’re a sourcing and trade company based in Shenzhen, China, and legally registered in Hong Kong. We work where your products are made, protecting your margins and your brand at every step.</p>
+        <div class="page-hero__media" data-parallax><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&amp;fit=crop&amp;w=2000&amp;q=70" alt="" fetchpriority="high"></div>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap about-mission">
         <div class="about-mission__text">
-          <h2 data-split data-i18n="about.mission.t"></h2>
-          <p data-reveal data-i18n="about.mission.p1"></p>
-          <p data-reveal data-i18n="about.mission.p2"></p>
+          <h2 data-split>Our mission</h2>
+          <p data-reveal>R2Y Global gives importers, retailers and e-commerce brands the same access to Chinese manufacturing that large companies have, without a buying office or a team in China.</p>
+          <p data-reveal>We remove the language barrier, the hidden fees and the logistics headaches that make buying from China hard. We act as your representative on the ground, and we answer to you, not to the factory.</p>
         </div>
         <ul class="promises">
-          <li data-reveal="0"><span data-icon="check"></span><span data-i18n="about.p.1"></span></li>
-          <li data-reveal="1"><span data-icon="check"></span><span data-i18n="about.p.2"></span></li>
-          <li data-reveal="2"><span data-icon="check"></span><span data-i18n="about.p.3"></span></li>
-          <li data-reveal="3"><span data-icon="check"></span><span data-i18n="about.p.4"></span></li>
+          <li data-reveal="0"><span data-icon="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.5L16 9.5"/></svg></span><span>Verified manufacturing partners across Guangdong and Zhejiang</span></li>
+          <li data-reveal="1"><span data-icon="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.5L16 9.5"/></svg></span><span>A reply to every quote request within 24 hours</span></li>
+          <li data-reveal="2"><span data-icon="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.5L16 9.5"/></svg></span><span>Support on WhatsApp in Arabic, French and English</span></li>
+          <li data-reveal="3"><span data-icon="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.5L16 9.5"/></svg></span><span>No undisclosed charges</span></li>
         </ul>
       </div>
     </section>
@@ -56,65 +77,89 @@
       <div class="wrap">
         <div class="shenzhen">
           <div class="shenzhen__text">
-            <h2 data-split data-i18n="about.why.t"></h2>
-            <p data-reveal data-i18n="about.why.p"></p>
-            <div><a class="btn btn--ghost" href="/services" data-i18n="nav.services"></a></div>
+            <h2 data-split>Why Shenzhen</h2>
+            <p data-reveal>Shenzhen sits at the heart of the Pearl River Delta, the densest manufacturing region in the world. From our office we reach factories in Guangzhou, Dongguan and Foshan within two hours, and the ports of Yantian and Shekou within thirty minutes.</p>
+            <div><a class="btn btn--ghost" href="/services">Services</a></div>
           </div>
-          <div class="shenzhen__media" data-clip><img data-img="1605745341112-85968b19335b" data-w="1200" alt="" loading="lazy"></div>
+          <div class="shenzhen__media" data-clip><img src="https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="" loading="lazy"></div>
         </div>
-        <h3 style="margin-top:clamp(56px,8vw,96px)" data-i18n="about.cities.t"></h3>
-        <div class="cities" style="margin-top:24px"><div class="city" data-reveal="0"><b data-i18n="city.shenzhen"></b><p data-i18n="city.shenzhen.d"></p></div><div class="city" data-reveal="1"><b data-i18n="city.guangzhou"></b><p data-i18n="city.guangzhou.d"></p></div><div class="city" data-reveal="2"><b data-i18n="city.foshan"></b><p data-i18n="city.foshan.d"></p></div><div class="city" data-reveal="0"><b data-i18n="city.dongguan"></b><p data-i18n="city.dongguan.d"></p></div><div class="city" data-reveal="1"><b data-i18n="city.yiwu"></b><p data-i18n="city.yiwu.d"></p></div><div class="city" data-reveal="2"><b data-i18n="city.ningbo"></b><p data-i18n="city.ningbo.d"></p></div></div>
+        <h3 style="margin-top:clamp(56px,8vw,96px)">Where we source</h3>
+        <div class="cities" style="margin-top:24px"><div class="city" data-reveal="0"><b>Shenzhen</b><p>Electronics, gadgets, LED, smart devices</p></div><div class="city" data-reveal="1"><b>Guangzhou</b><p>Clothing, cosmetics, leather goods, wholesale markets</p></div><div class="city" data-reveal="2"><b>Foshan</b><p>Furniture, lighting, ceramics, building materials</p></div><div class="city" data-reveal="0"><b>Dongguan</b><p>Toys, packaging, shoes, industrial parts</p></div><div class="city" data-reveal="1"><b>Yiwu</b><p>Small commodities, accessories, home goods</p></div><div class="city" data-reveal="2"><b>Ningbo</b><p>Home appliances, tools, one of China’s largest ports</p></div></div>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><h2 data-split data-i18n="about.values.t"></h2></div>
+        <div class="section-head"><h2 data-split>How we work</h2></div>
         <div class="values">
-          <div class="value" data-reveal="0"><h3 data-i18n="val.1.t"></h3><p data-i18n="val.1.d"></p></div>
-          <div class="value" data-reveal="1"><h3 data-i18n="val.2.t"></h3><p data-i18n="val.2.d"></p></div>
-          <div class="value" data-reveal="2"><h3 data-i18n="val.3.t"></h3><p data-i18n="val.3.d"></p></div>
-          <div class="value" data-reveal="3"><h3 data-i18n="val.4.t"></h3><p data-i18n="val.4.d"></p></div>
+          <div class="value" data-reveal="0"><h3>Transparency</h3><p>You see the factory, the price and our fee. Nothing is hidden in the margin.</p></div>
+          <div class="value" data-reveal="1"><h3>Accountability</h3><p>One person owns your order and answers for it from quote to delivery.</p></div>
+          <div class="value" data-reveal="2"><h3>Speed</h3><p>Quotes within 24 hours and same-week factory visits when it matters.</p></div>
+          <div class="value" data-reveal="3"><h3>Long-term partnership</h3><p>We would rather grow with you over years than win one order.</p></div>
         </div>
       </div>
     </section>
 
     <section class="section" style="padding-top:0">
       <div class="wrap">
-        <div class="section-head"><h2 data-split data-i18n="about.office.t"></h2></div>
+        <div class="section-head"><h2 data-split>Our office</h2></div>
         <div class="office">
           <div class="office__card">
             <div class="logo-plate"><img src="/assets/r2y-logo.jpg" alt="R2Y Global logo" loading="lazy"></div>
             
           <ul class="info-list">
-            <li><span class="ic" data-icon="pin"></span><div><small data-i18n="contact.office"></small><span data-i18n="contact.address"></span></div></li>
-            <li><span class="ic" data-icon="doc"></span><div><small data-i18n="contact.companyL"></small><span data-i18n="contact.legal"></span></div></li>
-            <li><span class="ic" data-icon="mail"></span><div><small data-i18n="contact.emailL"></small><a data-site="email" href="#"></a></div></li>
-            <li><span class="ic" data-icon="phone"></span><div><small data-i18n="contact.phoneL"></small><a data-site="phone" href="#"></a></div></li>
-            <li><span class="ic" data-icon="whatsapp"></span><div><small data-i18n="contact.waL"></small><a data-site="whatsapp-num" href="#"></a></div></li>
-            <li><span class="ic" data-icon="clock"></span><div><small data-i18n="contact.hoursL"></small><span data-i18n="footer.hours"></span></div></li>
+            <li><span class="ic" data-icon="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Office</small><span>Shenzhen, Guangdong, China</span></div></li>
+            <li><span class="ic" data-icon="doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><div><small>Legal registration</small><span>Registered company in Hong Kong</span></div></li>
+            <li><span class="ic" data-icon="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span><div><small>Email</small><a href="mailto:contact@r2yglobal.com">contact@r2yglobal.com</a></div></li>
+            <li><span class="ic" data-icon="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Phone</small><a href="tel:+8619505275774">+86 195 0527 5774</a></div></li>
+            <li><span class="ic" data-icon="whatsapp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg></span><div><small>WhatsApp</small><a href="https://wa.me/8619505275774" target="_blank" rel="noopener">+86 195 0527 5774</a></div></li>
+            <li><span class="ic" data-icon="clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Working hours</small><span>Mon–Sat, 9:00–18:00 China time (GMT+8)</span></div></li>
           </ul>
           </div>
-          <div class="office__map"><iframe data-site="map" title="Map of Shenzhen, China" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <div class="office__map"><iframe src="https://www.google.com/maps?q=Shenzhen,+Guangdong,+China&amp;z=11&amp;output=embed" title="Map of Shenzhen, China" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         </div>
       </div>
     </section>
 
     <section class="cta-band" style="margin-top:clamp(40px,6vw,80px)">
-      <div class="cta-band__bg" data-parallax><img data-img="1474487548417-781cb71495f3" data-w="1800" alt="" loading="lazy"></div>
-      <h2 data-split data-i18n="cta.title"></h2>
-      <p class="lead" data-i18n="cta.lead"></p>
+      <div class="cta-band__bg" data-parallax><img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&amp;fit=crop&amp;w=1800&amp;q=70" alt="" loading="lazy"></div>
+      <h2 data-split>Tell us what you want to make or buy.</h2>
+      <p class="lead">Send a product link, a photo or a spec sheet. We reply within 24 hours with factories, prices and shipping options.</p>
       <div class="btn-row">
-        <a class="btn" href="/contact"><span data-i18n="nav.quote"></span><span data-icon="arrow"></span></a>
-        <a class="btn btn--ghost" data-site="whatsapp" href="#"><span data-icon="whatsapp"></span><span data-i18n="common.whatsapp"></span></a>
+        <a class="btn" href="/contact"><span>Get a quote</span><span data-icon="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn--ghost" href="https://wa.me/8619505275774" target="_blank" rel="noopener"><span data-icon="whatsapp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg></span><span>Chat on WhatsApp</span></a>
       </div>
     </section>
   </main>
-  <footer id="site-footer"></footer>
+  <footer id="site-footer" class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><b>R2Y<sup>®</sup></b><small>GLOBAL</small></span><span class="sr-only">R2Y Global</span></a><p>Sourcing, quality control and door-to-door shipping from Shenzhen, China.</p></div>
+        <div><h4>Company</h4><ul><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/about">About us</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4>Services</h4><ul><li><a href="/services#sourcing">Product sourcing</a></li><li><a href="/services#quality">Quality control</a></li><li><a href="/services#customs">Import &amp; export</a></li><li><a href="/services#shipping">Door-to-door shipping</a></li><li><a href="/services#warehousing">Warehousing &amp; consolidation</a></li><li><a href="/services#samples">Samples &amp; private label</a></li></ul></div>
+        <div><h4>Reach us</h4><ul>
+          <li>Shenzhen, Guangdong, China</li>
+          <li><a href="mailto:contact@r2yglobal.com">contact@r2yglobal.com</a></li>
+          <li><a href="tel:+8619505275774" dir="ltr">+86 195 0527 5774</a></li>
+          <li><a href="https://wa.me/8619505275774" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+          <li>Mon–Sat, 9:00–18:00 China time (GMT+8)</li>
+        </ul></div>
+      </div>
+      <div class="footer-word" aria-hidden="true">R2Y GLOBAL</div>
+      <div class="footer-bottom"><span>© <span data-year>2026</span> R2Y Global. <span>All rights reserved.</span></span><span>Shenzhen, China. Legally registered in Hong Kong.</span></div>
+    </div>
+  </footer>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__top"><a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><b>R2Y<sup>®</sup></b><small>GLOBAL</small></span><span class="sr-only">R2Y Global</span></a><button class="close" type="button">Close</button></div>
+    <nav aria-label="Mobile"><a href="/">Home</a><a href="/services">Services</a><a href="/about" aria-current="page">About us</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
+    <div class="mobile-menu__foot"><div class="lang" role="group" aria-label="Language"><a href="/about" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a><a href="/fr/about" data-lang="fr" hreflang="fr" lang="fr">FR</a><a href="/ar/about" data-lang="ar" hreflang="ar" lang="ar">ع</a></div>
+      <div class="btn-row"><a class="btn" href="/contact">Get a quote</a><a class="btn btn--ghost" href="https://wa.me/8619505275774" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg><span>WhatsApp us</span></a></div>
+    </div>
+  </div>
+  <a class="wa-float" href="https://wa.me/8619505275774" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.7C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg></a>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script defer src="/js/i18n.js?v=2"></script>
-  <script defer src="/js/main.js?v=2"></script>
+  <script defer src="/js/main.js?v=4f59cf35"></script>
 </body>
 </html>

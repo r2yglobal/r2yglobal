@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--seo-->
+  <meta name="theme-color" content="#150c06">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/favicon-96.png?v=3" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Readex+Pro:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/boot.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-page="blog">
+  <a class="skip" href="#main" data-i18n="common.skip">Skip to content</a>
+  <!--header-->
+  <main id="main">
+
+    <section class="page-hero" style="padding-bottom:clamp(32px,4vw,48px)">
+      <div class="wrap">
+        <h1 data-hero-title data-i18n="blog.title">Blog</h1>
+        <p class="lead" data-reveal data-i18n="blog.lead"></p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <!--featured-->
+        <h2 style="font-size:clamp(1.4rem,2.4vw,2rem);margin-bottom:24px" data-i18n="blog.latest"></h2>
+        <div class="chips" id="blog-chips" role="group"><!--chips--></div>
+        <div class="posts" id="blog-list"><!--posts--></div>
+      </div>
+    </section>
+  </main>
+  <!--footer-->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="/js/blog.js"></script>
+  <script defer src="/js/main.js"></script>
+</body>
+</html>

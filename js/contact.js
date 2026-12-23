@@ -51,8 +51,7 @@
     const data = Object.fromEntries(new FormData(form).entries());
     data.lang = R().lang;
     btn.disabled = true;
-    const label = btn.querySelector('[data-i18n]');
-    label.dataset.i18n = 'form.sending';
+    const label = btn.querySelector('span');
     label.textContent = R().t('form.sending');
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -72,7 +71,6 @@
       showAlert('form.err.server');
     } finally {
       btn.disabled = false;
-      label.dataset.i18n = 'form.submit';
       label.textContent = R().t('form.submit');
     }
   });
@@ -81,12 +79,5 @@
     document.getElementById('form-success').hidden = true;
     document.getElementById('form-wrap').hidden = false;
     F('name').focus();
-  });
-
-  // Keep visible errors in the current language
-  document.addEventListener('r2y:lang', () => {
-    document.querySelectorAll('.err[data-key], #f-alert[data-key]').forEach((el) => {
-      if (el.dataset.key) el.textContent = R().t(el.dataset.key);
-    });
   });
 })();

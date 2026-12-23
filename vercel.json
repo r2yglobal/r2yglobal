@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/article", "has": [{ "type": "query", "key": "p", "value": "(?<slug>[a-z0-9-]+)" }], "destination": "/blog/:slug", "permanent": true },
+    { "source": "/article", "destination": "/blog", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

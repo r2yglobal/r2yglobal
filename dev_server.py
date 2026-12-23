@@ -145,9 +145,19 @@ class Handler(SimpleHTTPRequestHandler):
         if p.startswith("/api/"):
             return self.json(404, {"ok": False, "error": "not_found"})
 
-        # clean URLs: /about -> /about.html
+        # old article links, as in vercel.json
+        if p == "/article":
+            slug = parse_qs(url.query).get("p", [""])[0]
+            self.send_response(308)
+            self.send_header("Location", f"/blog/{slug}" if re.fullmatch(r"[a-z0-9-]+", slug) else "/blog")
+            self.end_headers()
+            return None
+
+        # clean URLs: /about -> /about.html, /fr -> /fr/index.html
         if method == "GET":
-            if p != "/" and not Path(p).suffix and (ROOT / (p.lstrip("/") + ".html")).exists():
+            if p in ("/fr", "/ar"):
+                self.path = p + "/index.html"
+            elif p != "/" and not Path(p).suffix and (ROOT / (p.lstrip("/") + ".html")).exists():
                 self.path = p + ".html" + (("?" + url.query) if url.query else "")
             elif p != "/" and not (ROOT / p.lstrip("/")).exists():
                 self.path = "/404.html"
