@@ -1,0 +1,88 @@
+/* R2Y Global — cinematic homepage. Base rules are the static layout;
+   html.anim (set by main.js when motion is allowed) switches on the scroll-played film. */
+.v2 { --paper: #f3ebdf; }
+
+/* ---------- 1. Film ---------- */
+.film { background: #0d0704; color: #fff; }
+.film__poster img, .film__canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film .cap h1, .film .cap h2 { margin: 0; color: #fff; }
+.film .cap p { margin: 16px 0 0; color: rgba(255, 255, 255, .9); font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.55; max-width: 44ch; }
+.film .btn-row { margin-top: 26px; }
+.btn--paper { background: #fff; border-color: #fff; color: var(--ink); }
+.btn--paper:hover { background: var(--paper); border-color: var(--paper); }
+.btn--glass { background: rgba(20, 14, 9, .32); border-color: rgba(255, 255, 255, .55); color: #fff; }
+.btn--glass:hover { background: rgba(20, 14, 9, .6); border-color: #fff; }
+
+/* played by scroll */
+.anim .film { height: 1000vh; }
+.anim .film__frame { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.anim .film__poster, .anim .film__canvas, .anim .film__shade { position: absolute; inset: 0; }
+.anim .film__poster img { height: 100%; }
+.anim .cap__still { display: none; }
+.film__shade { pointer-events: none; background:
+  linear-gradient(to top, rgba(10, 5, 2, .78), rgba(10, 5, 2, 0) 46%) no-repeat 0 0 / 100% 100%,
+  linear-gradient(to bottom, rgba(10, 5, 2, .5), rgba(10, 5, 2, 0) 24%); opacity: var(--s, 0); }
+.anim .film__shade { opacity: 1; background: none; }
+.film__shade::before, .film__shade::after { content: ''; position: absolute; inset: 0; opacity: var(--s, 0); background: linear-gradient(to top, rgba(10, 5, 2, .78), rgba(10, 5, 2, 0) 46%), linear-gradient(to bottom, rgba(10, 5, 2, .5), rgba(10, 5, 2, 0) 24%); }
+.film__shade::after { opacity: var(--e, 0); background: linear-gradient(105deg, rgba(12, 20, 32, .72), rgba(12, 20, 32, .5) 28%, rgba(12, 20, 32, 0) 56%); }
+.anim .cap { position: absolute; z-index: 3; inset-inline-start: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); max-width: min(620px, 100vw - 2 * var(--gutter)); opacity: var(--o, 0); transform: translate3d(0, var(--y, 0), 0); visibility: hidden; }
+.anim .cap.on { visibility: visible; }
+.anim .cap--hero { top: calc(var(--header-h) + clamp(16px, 5.5vh, 64px)); max-width: min(760px, 100vw - 2 * var(--gutter)); --o: 1; visibility: visible; }
+.film .cap--hero h1 { font-size: clamp(1.9rem, min(4.1vw, 7.2vh), 4.2rem); line-height: 1.06; max-width: 17ch; }
+.anim .cap--low { bottom: clamp(40px, 9vh, 96px); }
+.film .cap--low h2, .film .cap--end h2 { font-size: clamp(1.7rem, 3.2vw, 3.2rem); line-height: 1.08; }
+.anim .cap--mid { inset-inline: 0; margin-inline: auto; top: 15vh; text-align: center; max-width: min(980px, 100vw - 2 * var(--gutter)); }
+.film .cap--mid h2 { font-size: clamp(1.9rem, 4.6vw, 4.6rem); line-height: 1.05; }
+.anim .cap--mid p { margin-inline: auto; }
+.anim .cap--mid h2, .anim .cap--mid p { text-shadow: 0 0 34px rgba(1, 7, 20, .95), 0 0 10px rgba(1, 7, 20, .8); }
+.anim .cap--end { top: calc(var(--header-h) + clamp(16px, 5vh, 56px)); }
+.anim .cap--hero, .anim .cap--end { text-shadow: 0 1px 26px rgba(16, 28, 44, .5); }
+.anim .cap .btn { text-shadow: none; }
+.film__hint { position: absolute; z-index: 3; bottom: 24px; inset-inline: 0; display: flex; justify-content: center; align-items: center; gap: 12px; font-size: .92rem; text-shadow: 0 0 12px rgba(0, 0, 0, .7); transition: opacity .3s; }
+.film__hint i { width: 1px; height: 28px; background: #fff; transform-origin: top; animation: hint 1.9s var(--ease) infinite; }
+@keyframes hint { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); } }
+.v2.in-film .site-header, .v2.in-film .site-header.is-scrolled { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.v2.in-film .nav a, .v2.in-film .lang button:not([aria-pressed='true']) { color: rgba(255, 255, 255, .92); }
+.v2.in-film .lang, .v2.in-film .burger { border-color: rgba(255, 255, 255, .5); }
+
+/* no motion: stills with their captions */
+html:not(.anim) .film { padding-top: var(--header-h); }
+html:not(.anim) .film__canvas, html:not(.anim) .film__shade, html:not(.anim) .film__hint { display: none; }
+html:not(.anim) .film__caps { max-width: var(--max); margin-inline: auto; padding: 40px var(--gutter) 72px; display: grid; gap: 56px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+html:not(.anim) .cap--hero { grid-column: 1 / -1; }
+html:not(.anim) .cap__still img { width: 100%; border-radius: 12px; margin-bottom: 20px; }
+
+/* ---------- 2. Services ---------- */
+.svcband { background: var(--bg); padding-block: clamp(48px, 7vw, 100px) clamp(80px, 10vw, 150px); overflow: hidden; }
+.bigword { display: flex; gap: .35em; width: max-content; font-family: var(--f-display); font-weight: 700; font-size: clamp(5rem, 17vw, 17rem); line-height: 1.1; letter-spacing: -.04em; white-space: nowrap; color: var(--bg-3); }
+html[lang='ar'] .bigword { letter-spacing: 0; line-height: 1.5; }
+.svcband__head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 64px; align-items: end; margin-block: clamp(28px, 4vw, 56px); }
+.svcband__head .lead { margin: 0; }
+.svcgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
+.svcgrid a { display: block; height: 100%; padding-block: 28px 36px; border-top: 1px solid var(--line-strong); }
+.svcgrid svg { width: 30px; height: 30px; color: var(--bronze); transition: color .3s; }
+.svcgrid h3 { font-size: 1.15rem; margin-block: 18px 8px; }
+.svcgrid p { margin: 0; color: var(--muted); font-size: .98rem; }
+.svcgrid a:hover svg, .svcgrid a:hover h3 { color: var(--flare); }
+
+@media (max-width: 860px) {
+  .svcband__head { grid-template-columns: 1fr; }
+  .svcgrid { grid-template-columns: 1fr; }
+  .svcgrid a { padding-block: 22px 26px; }
+  .anim .film { height: 800vh; }
+  .film .cap p { font-size: .98rem; margin-top: 12px; }
+  .film .cap--hero h1 { font-size: clamp(1.7rem, 8vw, 2.6rem); }
+  .film .btn-row { display: flex; flex-flow: row nowrap; gap: 8px; margin-top: 18px; }
+  .anim .cap--hero { bottom: 84px; inset-inline-end: var(--gutter); display: flex; flex-direction: column; }
+  .anim .cap--hero .btn-row { margin-top: auto; }
+  .anim .film__hint { justify-content: flex-start; padding-inline: var(--gutter) 92px; bottom: 26px; font-size: .86rem; }
+  .film .btn { padding: 11px 15px; font-size: .9rem; width: auto; flex: 0 1 auto; white-space: nowrap; }
+}
+.v2 { overflow-x: clip; }
+/* Arabic: the truck fills the right side of the opening, so the text block stays on the left, set right to left */
+@media (min-width: 861px) {
+  html[dir='rtl'].anim .cap--hero, html[dir='rtl'].anim .cap--end { right: auto; left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); max-width: min(600px, 44vw); }
+}
+html:not(.anim) .site-header { background: rgba(21, 12, 6, .94) !important; }
+@media (min-width: 861px) { .film .cap--hero p { max-width: 58ch; } .anim .cap--hero { top: calc(var(--header-h) + clamp(12px, 3.4vh, 48px)); } }
+.v2.in-film .site-header, .v2.in-film .site-header.is-scrolled { border-bottom: 0; }

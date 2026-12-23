@@ -1,0 +1,45 @@
+import * as THREE from 'three';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { renderer, lights, path, pbr, std, rng, ss, lerp, clamp, look, jobs, box, cyl, boxes, canvasTex } from './core.js';
+import { heroCarton, cartonMats, logo, COPPER, CREAM } from './truck.js';
+const HT = 14;
+export function hall() {
+  const scene = new THREE.Scene(), L = lights(scene, 30, 60); scene.background = new THREE.Color('#1a1612'); scene.fog = new THREE.Fog('#5b4c3f', 40, 170);
+  jobs.push(new RGBELoader().loadAsync('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/empty_warehouse_01_1k.hdr').then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(t).texture; scene.environmentIntensity = 1.0; }));
+  const m = { steel: std('#b9bcc0', 0.35, 0.85), dark: std('#1b1715', 0.5, 0.35), belt: std('#17171a', 0.62), cop: std(COPPER, 0.38, 0.1), cream: std('#e6dccb', 0.4), blue: std('#2b2420', 0.5, 0.4), yel: std('#d99a2b', 0.6) };
+  const fm = pbr('hangar_concrete_floor', 16, 28, { color: new THREE.Color(2.1, 2.05, 1.95) }); fm.roughness = 0.62; const fl = new THREE.Mesh(new THREE.PlaneGeometry(80, 140), fm); fl.rotation.x = -Math.PI / 2; fl.position.z = -40; fl.receiveShadow = true; scene.add(fl);
+  const r = rng(51), pall = [], wood = [], steel = [], beam = [], lamps = [], lane = [], cartons = [], rollers = [], legs = [];
+  /* racking */
+  for (const x0 of [-31, -25.4, -19.8, -14.2, 14.2, 19.8, 25.4, 31]) for (let z = 14; z > -100; z -= 2.8) {
+    for (const s of [-1, 1]) steel.push({ x: x0 + s * 1.15, y: 5.2, z, w: 0.1, h: 10.4, d: 0.12 }); for (let y = 1; y < 10; y += 1.1) steel.push({ x: x0, y, z, w: 2.3, h: 0.04, d: 0.05, rz: ((y / 1.1 | 0) % 2 ? 1 : -1) * 0.42 });
+    for (let k = 0; k < 5; k++) { const y = 0.12 + k * 2.02; for (const s of [-1, 1]) if (k) beam.push({ x: x0 + s * 1.17, y, z: z - 1.4, w: 0.06, h: 0.13, d: 2.7 }); for (const o of [-0.72, -2.06]) if (r() > 0.1) { const h = 0.75 + r() * 0.8; wood.push({ x: x0, y: y + 0.13, z: z + o, w: 2.1, h: 0.13, d: 1.1 }); for (const s of [-1, 1]) pall.push({ x: x0 + s * 0.54, y: y + 0.2 + h / 2, z: z + o, w: 1.02, h, d: 1.08, ry: (r() - 0.5) * 0.03, color: new THREE.Color().setHSL(0.08, 0.22, 0.4 + r() * 0.24) }); } } }
+  const pm = cartonMats().map((q, i) => { const c = q.clone(); c.map = c.map.clone(); c.map.repeat.set(2, i === 2 ? 2 : 2); c.map.needsUpdate = true; return c; });
+  boxes(pall, pm, scene); boxes(wood, std('#a98558', 0.85), scene); boxes(steel, m.blue, scene); boxes(beam, m.cop, scene);
+  /* conveyors */
+  const X = [0, -4.6, 4.6, -9, 9], y0 = 0.93; for (const x of X) { for (const s of [-1, 1]) { box(0.07, 0.2, 116, m.cream, x + s * 0.52, y0 - 0.07, -42, scene); box(0.03, 0.05, 116, m.steel, x + s * 0.52, y0 + 0.16, -42, scene); } box(0.96, 0.03, 116, m.belt, x, y0 - 0.02, -42, scene); for (let z = 15; z > -100; z -= 2.4) { for (const s of [-1, 1]) { legs.push({ x: x + s * 0.48, y: 0.42, z, w: 0.06, h: 0.84, d: 0.06 }); legs.push({ x: x + s * 0.52, y: y0 + 0.08, z, w: 0.02, h: 0.18, d: 0.03 }); } legs.push({ x, y: 0.3, z, w: 0.96, h: 0.04, d: 0.04 }); } }
+  boxes(legs, m.steel, scene); for (const x of [-2.3, 2.3, -6.8, 6.8, -11.6, 11.6]) for (const s of [-1, 1]) lane.push({ x: x + s * 0.95, y: 0.004, z: -42, w: 0.09, h: 0.004, d: 116 }); boxes(lane, m.yel, scene).castShadow = false;
+  /* scanning gate */
+  const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color('#4fb4ff').multiplyScalar(5) }); for (const x of X) for (const z of [-9, -37]) { for (const s of [-1, 1]) box(0.16, 2.3, 0.5, m.dark, x + s * 0.75, 1.15, z, scene); box(1.66, 0.22, 0.5, m.dark, x, 2.35, z, scene); box(1.3, 0.025, 0.03, glow, x, 2.22, z + 0.22, scene); for (const s of [-1, 1]) box(0.025, 1.1, 0.03, glow, x + s * 0.66, 1.62, z + 0.22, scene); }
+  /* boxes travelling on the belts */
+  const n = 34, mov = X.map((x, i) => { const q = rng(70 + i), it = []; for (let k = 0; k < n; k++) { if (!i && k > 3 && k < 6) continue; const w = 0.4 + q() * 0.32; it.push({ x: x + (q() - 0.5) * 0.12, z0: 13.6 - k * 3.4 + (i ? q() * 0.9 : 0), w, h: 0.28 + q() * 0.3, d: 0.4 + q() * 0.25, ry: (q() - 0.5) * 0.12, y: 0, z: 0, color: new THREE.Color().setHSL(0.08, 0.2, 0.5 + q() * 0.18) }); } it.forEach((b) => { b.y = y0 + b.h / 2; b.z = b.z0; }); const G = new THREE.Group(); boxes(it, cartonMats(), G); scene.add(G); return { G, dir: i === 1 || i === 2 ? 1 : -1, sp: i ? 1 : 1 }; });
+  const hero = heroCarton(); hero.position.set(0, y0 + 0.27, 0); scene.add(hero);
+  /* robot arms */
+  const arms = []; const arm = (x, z, side, ph) => { const G = new THREE.Group(); G.position.set(x, 0, z); G.rotation.y = side; scene.add(G); cyl(0.42, 0.5, m.dark, 0, 0.25, 0, 'y', G, 32); cyl(0.34, 0.16, m.steel, 0, 0.58, 0, 'y', G, 32); const T = new THREE.Group(); T.position.y = 0.66; G.add(T); box(0.52, 0.42, 0.56, m.cop, 0, 0.2, 0, T); cyl(0.24, 0.6, m.dark, 0, 0.44, 0.05, 'x', T, 28);
+    const A = new THREE.Group(); A.position.set(0, 0.44, 0.05); T.add(A); box(0.26, 1.35, 0.3, m.cop, 0, 0.66, 0, A); cyl(0.2, 0.46, m.dark, 0, 1.35, 0, 'x', A, 28); const B = new THREE.Group(); B.position.y = 1.35; A.add(B); box(0.24, 0.3, 0.42, m.cop, 0, 0.06, 0.02, B); box(0.17, 0.2, 1.15, m.cop, 0, 0.08, 0.72, B); cyl(0.12, 0.28, m.dark, 0, 0.08, 1.32, 'x', B, 20); const C = new THREE.Group(); C.position.set(0, 0.08, 1.32); B.add(C); cyl(0.07, 0.34, m.steel, 0, -0.2, 0, 'y', C, 16); box(0.4, 0.05, 0.34, m.dark, 0, -0.38, 0, C); for (const a of [-0.13, 0.13]) for (const b of [-0.1, 0.1]) cyl(0.035, 0.07, m.belt, a, -0.43, b, 'y', C, 10); const cb = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.34, 0.4), cartonMats()); cb.position.y = -0.64; cb.castShadow = true; C.add(cb);
+    const cable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.17, 0.2, -0.1], [0.24, 0.8, -0.24], [0.2, 1.45, -0.18], [0.14, 1.55, 0.3]].map((p) => new THREE.Vector3(...p))), 24, 0.028, 8), m.belt); cable.castShadow = true; A.add(cable); arms.push({ T, A, B, C, ph }); };
+  for (let i = 0; i < 7; i++) { arm(-2.3, -5.2 - i * 9, i % 2 ? Math.PI / 2 : -Math.PI / 2, i * 1.7); arm(2.3, -8.6 - i * 9, i % 2 ? -Math.PI / 2 : Math.PI / 2, i * 2.1 + 1); arm(-6.8, -10 - i * 12, Math.PI / 2, i + 0.4); arm(6.8, -6 - i * 12, -Math.PI / 2, i + 2.4); }
+  /* structure and lamps */
+  const wallM = std('#8d8478', 0.8); box(80, HT, 0.3, wallM, 0, HT / 2, -104, scene); for (const s of [-1, 1]) box(0.3, HT, 140, wallM, s * 36, HT / 2, -40, scene).castShadow = false;
+  const em = new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff1dc').multiplyScalar(7) }); for (const x of [-22.6, -17, -11.4, -4.6, 0, 4.6, 11.4, 17, 22.6]) for (let z = 10; z > -100; z -= 6) lamps.push({ x, y: HT - 2.1, z, w: 0.22, h: 0.05, d: 3.6 }); boxes(lamps, em, scene).castShadow = false; boxes(lamps.map((l) => ({ ...l, y: l.y + 0.09, w: 0.34, h: 0.12, d: 3.8 })), m.dark, scene).castShadow = false;
+  const tr = []; for (let z = 14; z > -104; z -= 12) { tr.push({ x: 0, y: HT - 0.4, z, w: 72, h: 0.22, d: 0.22 }, { x: 0, y: HT - 1.6, z, w: 72, h: 0.16, d: 0.18 }); for (let x = -35; x < 36; x += 1.7) tr.push({ x, y: HT - 1, z, w: 0.08, h: 1.45, d: 0.08, rz: ((x / 1.7 | 0) % 2 ? 1 : -1) * 0.6 }); } for (const x of [-11.4, 11.4]) for (let z = 14; z > -104; z -= 12) tr.push({ x, y: HT / 2, z, w: 0.36, h: HT, d: 0.36 }); boxes(tr, std('#3b332c', 0.6, 0.3), scene).castShadow = false;
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(26, 9.5), new THREE.MeshStandardMaterial({ map: canvasTex(2080, 760, (g, w, h) => { g.fillStyle = COPPER; g.fillRect(0, 0, w, h); logo(g, 560, 420, 4, CREAM); }), roughness: 0.6 })); sign.material.emissive.set('#ffffff'); sign.material.emissiveMap = sign.material.map; sign.material.emissiveIntensity = 0.7; sign.position.set(0, 7.2, -103.7); scene.add(sign);
+
+  const cp = path([[212, 0, 1.222, 0.58, 0, 1.222, 0, 33], [224, 0.12, 1.42, 1.9, 0, 1.2, -0.2, 36], [238, 1.5, 2.6, 5.6, -0.1, 1.2, -3, 42], [252, 2.6, 6.2, 11, 0, 0.8, -8, 46], [264, 1.6, 10.6, 14.5, 0, 0.5, -10, 48], [272, 0.6, 14.4, 15.5, 0, 1, -9, 48]]);
+  const w = { tall: (f) => [lerp(2.7, 1.5, ss(212, 240, f)), 0, 0], scene, L, focus: new THREE.Vector3(0, 0, -8), sun: { dir: new THREE.Vector3(0.18, 1, 0.5).normalize(), color: new THREE.Color('#ffeedb'), i: 2.6, spread: 0.7 }, sky: { color: new THREE.Color('#ffe9d0'), i: 2.8, floor: 0.3 },
+    update(f, c) {
+      c.near = 0.05; c.far = 400; cp(f, c); const t = f - 212, go = 0.085 * (Math.max(0, t - 6) - 5 * (1 - Math.exp(-Math.max(0, t - 6) / 5))); mov.forEach((q, i) => { q.G.position.z = q.dir * (i ? t * 0.085 : go); }); hero.position.z = -go; w.focus.z = lerp(-6, -14, ss(225, 262, f));
+      arms.forEach(({ T, A, B, C, ph }) => { const a = f * 0.085 + ph; T.rotation.y = Math.sin(a) * 0.75; const l = 0.12 + Math.sin(a * 1.3 + 1) * 0.22, e = 0.28 + Math.sin(a * 1.3) * 0.25; A.rotation.x = l; B.rotation.x = e; C.rotation.x = -l - e; });
+      look.exposure = 1.0; look.bloom = 0.1; look.th = 1.2; look.warm = 0.3; look.vig = 0.32; look.white = ss(260, 268, f);
+    } };
+  return w;
+}
