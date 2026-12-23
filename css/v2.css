@@ -14,20 +14,18 @@
 .btn--glass:hover { background: rgba(20, 14, 9, .6); border-color: #fff; }
 
 /* played by scroll */
-.anim .film { height: 1000vh; }
+.anim .film { height: 760vh; }
 .anim .film__frame { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .anim .film__poster, .anim .film__canvas, .anim .film__shade { position: absolute; inset: 0; }
 .anim .film__poster img { height: 100%; }
 .anim .cap__still { display: none; }
-.film__shade { pointer-events: none; background:
-  linear-gradient(to top, rgba(10, 5, 2, .78), rgba(10, 5, 2, 0) 46%) no-repeat 0 0 / 100% 100%,
-  linear-gradient(to bottom, rgba(10, 5, 2, .5), rgba(10, 5, 2, 0) 24%); opacity: var(--s, 0); }
-.anim .film__shade { opacity: 1; background: none; }
-.film__shade::before, .film__shade::after { content: ''; position: absolute; inset: 0; opacity: var(--s, 0); background: linear-gradient(to top, rgba(10, 5, 2, .78), rgba(10, 5, 2, 0) 46%), linear-gradient(to bottom, rgba(10, 5, 2, .5), rgba(10, 5, 2, 0) 24%); }
-.film__shade::after { opacity: var(--e, 0); background: linear-gradient(105deg, rgba(12, 20, 32, .72), rgba(12, 20, 32, .5) 28%, rgba(12, 20, 32, 0) 56%); }
-.anim .cap { position: absolute; z-index: 3; inset-inline-start: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); max-width: min(620px, 100vw - 2 * var(--gutter)); opacity: var(--o, 0); transform: translate3d(0, var(--y, 0), 0); visibility: hidden; }
+.film__shade { pointer-events: none; }
+.film__shade i { position: absolute; inset: 0; opacity: 0; will-change: opacity; background: linear-gradient(to top, rgba(10, 5, 2, .78), rgba(10, 5, 2, 0) 46%), linear-gradient(to bottom, rgba(10, 5, 2, .5), rgba(10, 5, 2, 0) 24%); }
+.film__shade i + i { background: linear-gradient(105deg, rgba(12, 20, 32, .72), rgba(12, 20, 32, .5) 28%, rgba(12, 20, 32, 0) 56%); }
+.anim .film__canvas { visibility: hidden; }
+.anim .cap { position: absolute; z-index: 3; inset-inline-start: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); max-width: min(620px, 100vw - 2 * var(--gutter)); opacity: 0; will-change: transform, opacity; visibility: hidden; }
 .anim .cap.on { visibility: visible; }
-.anim .cap--hero { top: calc(var(--header-h) + clamp(16px, 5.5vh, 64px)); max-width: min(760px, 100vw - 2 * var(--gutter)); --o: 1; visibility: visible; }
+.anim .cap--hero { top: calc(var(--header-h) + clamp(16px, 5.5vh, 64px)); max-width: min(760px, 100vw - 2 * var(--gutter)); opacity: 1; visibility: visible; }
 .film .cap--hero h1 { font-size: clamp(1.9rem, min(4.1vw, 7.2vh), 4.2rem); line-height: 1.06; max-width: 17ch; }
 .anim .cap--low { bottom: clamp(40px, 9vh, 96px); }
 .film .cap--low h2, .film .cap--end h2 { font-size: clamp(1.7rem, 3.2vw, 3.2rem); line-height: 1.08; }
@@ -69,7 +67,7 @@ html[lang='ar'] .bigword { letter-spacing: 0; line-height: 1.5; }
   .svcband__head { grid-template-columns: 1fr; }
   .svcgrid { grid-template-columns: 1fr; }
   .svcgrid a { padding-block: 22px 26px; }
-  .anim .film { height: 800vh; }
+  .anim .film { height: 640vh; }
   .film .cap p { font-size: .98rem; margin-top: 12px; }
   .film .cap--hero h1 { font-size: clamp(1.7rem, 8vw, 2.6rem); }
   .film .btn-row { display: flex; flex-flow: row nowrap; gap: 8px; margin-top: 18px; }
