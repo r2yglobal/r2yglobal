@@ -7,7 +7,7 @@ window.R2Y_I18N = {
     'meta.about': 'About us — R2Y Global',
     'meta.blog': 'Blog — R2Y Global',
     'meta.contact': 'Contact — R2Y Global',
-    'meta.desc': 'R2Y Global is a Shenzhen-based trade company: product sourcing, factory audits, quality control, import-export and door-to-door shipping from China.',
+    'meta.desc': 'R2Y Global is a Shenzhen-based trade company, legally registered in Hong Kong: product sourcing, factory audits, quality control, import-export and door-to-door shipping from China.',
 
     'nav.home': 'Home', 'nav.services': 'Services', 'nav.about': 'About us', 'nav.blog': 'Blog', 'nav.contact': 'Contact',
     'nav.quote': 'Get a quote', 'nav.menu': 'Menu', 'nav.close': 'Close', 'nav.lang': 'Language',
@@ -88,7 +88,7 @@ window.R2Y_I18N = {
     'inco.ddp': 'We deliver to your door with duties and taxes paid. The simplest option.',
 
     'about.title': 'About R2Y Global',
-    'about.lead': 'We’re a sourcing and trade company based in Shenzhen, China. We work where your products are made, protecting your margins and your brand at every step.',
+    'about.lead': 'We’re a sourcing and trade company based in Shenzhen, China, and legally registered in Hong Kong. We work where your products are made, protecting your margins and your brand at every step.',
     'about.mission.t': 'Our mission',
     'about.mission.p1': 'R2Y Global gives importers, retailers and e-commerce brands the same access to Chinese manufacturing that large companies have, without a buying office or a team in China.',
     'about.mission.p2': 'We remove the language barrier, the hidden fees and the logistics headaches that make buying from China hard. We act as your representative on the ground, and we answer to you, not to the factory.',
@@ -123,6 +123,7 @@ window.R2Y_I18N = {
     'contact.title': 'Get in touch',
     'contact.lead': 'Tell us about your product, your quantities and where it needs to go. We reply within 24 hours.',
     'contact.direct': 'Reach us directly',
+    'contact.companyL': 'Legal registration', 'contact.legal': 'Registered company in Hong Kong', 'footer.legal': 'Shenzhen, China. Legally registered in Hong Kong.',
     'contact.office': 'Office', 'contact.address': 'Shenzhen, Guangdong, China',
     'contact.emailL': 'Email', 'contact.phoneL': 'Phone', 'contact.waL': 'WhatsApp', 'contact.hoursL': 'Working hours',
 
@@ -150,7 +151,7 @@ window.R2Y_I18N = {
     'meta.about': 'À propos — R2Y Global',
     'meta.blog': 'Blog — R2Y Global',
     'meta.contact': 'Contact — R2Y Global',
-    'meta.desc': 'R2Y Global est une société de commerce basée à Shenzhen : sourcing, audit d’usines, contrôle qualité, import-export et livraison porte-à-porte depuis la Chine.',
+    'meta.desc': 'R2Y Global est une société de commerce basée à Shenzhen et légalement enregistrée à Hong Kong : sourcing, audit d’usines, contrôle qualité, import-export et livraison porte-à-porte depuis la Chine.',
 
     'nav.home': 'Accueil', 'nav.services': 'Services', 'nav.about': 'À propos', 'nav.blog': 'Blog', 'nav.contact': 'Contact',
     'nav.quote': 'Demander un devis', 'nav.menu': 'Menu', 'nav.close': 'Fermer', 'nav.lang': 'Langue',
@@ -231,7 +232,7 @@ window.R2Y_I18N = {
     'inco.ddp': 'Nous livrons à votre porte, droits et taxes payés. L’option la plus simple.',
 
     'about.title': 'À propos de R2Y Global',
-    'about.lead': 'Nous sommes une société de sourcing et de commerce basée à Shenzhen, en Chine. Nous travaillons là où vos produits sont fabriqués, pour protéger vos marges et votre marque à chaque étape.',
+    'about.lead': 'Nous sommes une société de sourcing et de commerce basée à Shenzhen, en Chine, et légalement enregistrée à Hong Kong. Nous travaillons là où vos produits sont fabriqués, pour protéger vos marges et votre marque à chaque étape.',
     'about.mission.t': 'Notre mission',
     'about.mission.p1': 'R2Y Global donne aux importateurs, revendeurs et marques e-commerce le même accès à l’industrie chinoise que les grandes entreprises, sans bureau d’achat ni équipe en Chine.',
     'about.mission.p2': 'Nous supprimons la barrière de la langue, les frais cachés et la complexité logistique. Nous sommes votre représentant sur place, et nous travaillons pour vous, pas pour l’usine.',
@@ -266,6 +267,7 @@ window.R2Y_I18N = {
     'contact.title': 'Contactez-nous',
     'contact.lead': 'Parlez-nous de votre produit, des quantités et de la destination. Nous répondons sous 24 heures.',
     'contact.direct': 'Nous joindre directement',
+    'contact.companyL': 'Enregistrement légal', 'contact.legal': 'Société enregistrée à Hong Kong', 'footer.legal': 'Shenzhen, Chine. Société légalement enregistrée à Hong Kong.',
     'contact.office': 'Bureau', 'contact.address': 'Shenzhen, Guangdong, Chine',
     'contact.emailL': 'E-mail', 'contact.phoneL': 'Téléphone', 'contact.waL': 'WhatsApp', 'contact.hoursL': 'Horaires',
 
@@ -293,7 +295,7 @@ window.R2Y_I18N = {
     'meta.about': 'من نحن — R2Y Global',
     'meta.blog': 'المدونة — R2Y Global',
     'meta.contact': 'تواصل معنا — R2Y Global',
-    'meta.desc': 'R2Y Global شركة تجارة دولية مقرها شنتشن: توريد المنتجات، تدقيق المصانع، مراقبة الجودة، الاستيراد والتصدير والشحن من الباب إلى الباب من الصين.',
+    'meta.desc': 'R2Y Global شركة تجارة دولية مقرها شنتشن ومسجلة قانونيًا في هونغ كونغ: توريد المنتجات، تدقيق المصانع، مراقبة الجودة، الاستيراد والتصدير والشحن من الباب إلى الباب من الصين.',
 
     'nav.home': 'الرئيسية', 'nav.services': 'الخدمات', 'nav.about': 'من نحن', 'nav.blog': 'المدونة', 'nav.contact': 'تواصل معنا',
     'nav.quote': 'اطلب عرض سعر', 'nav.menu': 'القائمة', 'nav.close': 'إغلاق', 'nav.lang': 'اللغة',
@@ -374,7 +376,7 @@ window.R2Y_I18N = {
     'inco.ddp': 'نسلّم إلى بابك والرسوم والضرائب مدفوعة. الخيار الأبسط.',
 
     'about.title': 'من نحن',
-    'about.lead': 'R2Y Global شركة توريد وتجارة مقرها شنتشن في الصين. نعمل حيث تُصنع منتجاتك، لنحمي أرباحك وعلامتك التجارية في كل خطوة.',
+    'about.lead': 'R2Y Global شركة توريد وتجارة مقرها شنتشن في الصين ومسجلة قانونيًا في هونغ كونغ. نعمل حيث تُصنع منتجاتك، لنحمي أرباحك وعلامتك التجارية في كل خطوة.',
     'about.mission.t': 'مهمتنا',
     'about.mission.p1': 'تمنح R2Y Global المستوردين وتجار التجزئة والعلامات التجارية الإلكترونية الوصول نفسه إلى المصانع الصينية الذي تملكه الشركات الكبرى، دون مكتب مشتريات أو فريق في الصين.',
     'about.mission.p2': 'نزيل حاجز اللغة والرسوم الخفية وتعقيدات الشحن التي تجعل الشراء من الصين صعبًا. نحن ممثلك على أرض الواقع، ونعمل لصالحك لا لصالح المصنع.',
@@ -409,6 +411,7 @@ window.R2Y_I18N = {
     'contact.title': 'تواصل معنا',
     'contact.lead': 'أخبرنا عن منتجك والكميات ووجهة الشحن، ونرد عليك خلال 24 ساعة.',
     'contact.direct': 'تواصل مباشرة',
+    'contact.companyL': 'التسجيل القانوني', 'contact.legal': 'شركة مسجلة في هونغ كونغ', 'footer.legal': 'شنتشن، الصين. شركة مسجلة قانونيًا في هونغ كونغ.',
     'contact.office': 'المكتب', 'contact.address': 'شنتشن، قوانغدونغ، الصين',
     'contact.emailL': 'البريد الإلكتروني', 'contact.phoneL': 'الهاتف', 'contact.waL': 'واتساب', 'contact.hoursL': 'ساعات العمل',
 

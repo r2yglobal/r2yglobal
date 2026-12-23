@@ -161,7 +161,7 @@
             </ul></div>
           </div>
           <div class="footer-word" aria-hidden="true">R2Y GLOBAL</div>
-          <div class="footer-bottom"><span>© ${new Date().getFullYear()} R2Y Global. <span data-i18n="footer.rights"></span></span><span data-i18n="hero.base"></span></div>
+          <div class="footer-bottom"><span>© ${new Date().getFullYear()} R2Y Global. <span data-i18n="footer.rights"></span></span><span data-i18n="footer.legal"></span></div>
         </div>`;
     }
 
