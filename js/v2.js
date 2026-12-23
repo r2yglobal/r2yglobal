@@ -38,7 +38,7 @@
   async function load() {
     const id = ++run, k = tall.matches ? 'm' : 'd', n = lite ? 2 : tall.matches ? 3 : 4;
     blobs = new Map(); for (const b of ready.values()) b.close(); ready.clear(); busy.clear(); shown = '';
-    const get = (i) => pack(`/assets/film/${k}${i}.bin`, id).catch(() => new Promise((r) => setTimeout(r, 1500)).then(() => id === run && pack(`/assets/film/${k}${i}.bin`, id)).catch(() => {}));
+    const get = (i) => pack(`/assets/film/${k}${i}.bin?v=2`, id).catch(() => new Promise((r) => setTimeout(r, 1500)).then(() => id === run && pack(`/assets/film/${k}${i}.bin?v=2`, id)).catch(() => {}));
     const lane = async (list) => { for (const i of list) if (i < n) await get(i); };
     lane([0, 2]); lane([1, 3]);
   }
@@ -85,7 +85,7 @@
   let low = 0, end = 0, inFilm = true;
   function tick() {
     const now = performance.now(), dt = Math.min(0.1, (now - then) / 1000), y = scrollY; then = now;
-    const on = y < top + span + innerHeight * 0.9; if (on !== inFilm) { inFilm = on; document.body.classList.toggle('in-film', on); }
+    const on = y < top + span + 2; /* once the picture scrolls away the menu needs its own background */ if (on !== inFilm) { inFilm = on; document.body.classList.toggle('in-film', on); }
     if (y > top + span + innerHeight) return;
     if (Math.abs(y - lastY) > 0.5) { still = 0; lastY = y; } else still += dt;
     const p = frameAt(clamp((y - top) / span, 0, 1)), want = still > 0.12 ? Math.round(p) : p, gap = want - cur; // rest on a whole, sharp frame

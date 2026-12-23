@@ -1,15 +1,11 @@
 /* R2Y Global — cinematic homepage. Base rules are the static layout;
    html.anim (set by main.js when motion is allowed) switches on the scroll-played film. */
-.v2 { --paper: #f3ebdf; }
-
 /* ---------- 1. Film ---------- */
 .film { background: #0d0704; color: #fff; }
 .film__poster img, .film__canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film .cap h1, .film .cap h2 { margin: 0; color: #fff; }
 .film .cap p { margin: 16px 0 0; color: rgba(255, 255, 255, .9); font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.55; max-width: 44ch; }
 .film .btn-row { margin-top: 26px; }
-.btn--paper { background: #fff; border-color: #fff; color: var(--ink); }
-.btn--paper:hover { background: var(--paper); border-color: var(--paper); }
 .btn--glass { background: rgba(20, 14, 9, .32); border-color: rgba(255, 255, 255, .55); color: #fff; }
 .btn--glass:hover { background: rgba(20, 14, 9, .6); border-color: #fff; }
 
@@ -58,10 +54,10 @@ html[lang='ar'] .bigword { letter-spacing: 0; line-height: 1.5; }
 .svcband__head .lead { margin: 0; }
 .svcgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
 .svcgrid a { display: block; height: 100%; padding-block: 28px 36px; border-top: 1px solid var(--line-strong); }
-.svcgrid svg { width: 30px; height: 30px; color: var(--bronze); transition: color .3s; }
+.svcgrid svg { width: 30px; height: 30px; color: var(--accent-soft); transition: color .3s; }
 .svcgrid h3 { font-size: 1.15rem; margin-block: 18px 8px; }
 .svcgrid p { margin: 0; color: var(--muted); font-size: .98rem; }
-.svcgrid a:hover svg, .svcgrid a:hover h3 { color: var(--flare); }
+.svcgrid a:hover svg, .svcgrid a:hover h3 { color: var(--accent-soft); }
 
 @media (max-width: 860px) {
   .svcband__head { grid-template-columns: 1fr; }
