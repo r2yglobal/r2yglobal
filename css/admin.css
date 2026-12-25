@@ -161,3 +161,5 @@ body.admin { min-height: 100svh; }
 .adm-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
 .adm-check input { width: 18px; height: 18px; accent-color: var(--accent-soft); }
 .adm-mail { margin-top: 20px; }
+.adm-panel.adm-mail form { display: block; max-width: 640px; }
+.adm-mail form > .adm-btn, .adm-mail #mail-out { margin-top: 14px; }

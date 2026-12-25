@@ -123,7 +123,11 @@ const actions = {
   },
 
   /* ---- settings ---- */
-  async testMail() { const r = await mail.test(); return { emailed: r.state, why: r.why, to: mail.TEAM() }; },
+  async testMail(b) {
+    const to = b.email ? S.emailOf(b.email) : mail.TEAM(), lang = ['en', 'fr', 'ar'].includes(b.lang) ? b.lang : 'en';
+    const r = b.email ? await mail.sample(to, lang) : await mail.test();
+    return { emailed: r.state, why: r.why, to };
+  },
   async saveSettings(b) {
     const { redis } = require('../_lib');
     const take = (src, keys) => Object.fromEntries(keys.map((k) => [k, clean((src || {})[k], k === 'extra' ? 1000 : 300)]));

@@ -44,6 +44,9 @@ const L = {
   reg: ['Hong Kong Business Registration No. {0}', 'N° d’enregistrement commercial (Hong Kong) : {0}', 'رقم التسجيل التجاري في هونغ كونغ: {0}'],
   office: ['Office', 'Bureau', 'المكتب'], phone: ['Phone and WhatsApp', 'Téléphone et WhatsApp', 'الهاتف وواتساب'], email: ['Email', 'E-mail', 'البريد الإلكتروني'], web: ['Website', 'Site web', 'الموقع'], hours: ['Hours', 'Horaires', 'ساعات العمل'],
   open: ['Mon–Sat, 9:00–18:00 China time', 'Lun–sam, 9h00–18h00, heure de Chine', 'من الاثنين إلى السبت، 9:00–18:00 بتوقيت الصين'],
+  tryS: ['Test: {0}', 'Test : {0}', 'تجربة: {0}'],
+  tryT: ['This is a test email from R2Y Global. The order below is only an example.', 'Ceci est un e-mail de test de R2Y Global. La commande ci-dessous n’est qu’un exemple.', 'هذه رسالة تجريبية من R2Y Global، والطلب أدناه مجرد مثال.'],
+  tryO: ['Sample product', 'Produit d’exemple', 'منتج تجريبي'],
   why: ['You received this email because you have an account with R2Y Global.', 'Vous recevez cet e-mail car vous avez un compte chez R2Y Global.', 'وصلتك هذه الرسالة لأن لديك حسابًا لدى R2Y Global.'],
   inv: ['Invoice', 'Facture', 'الفاتورة'], total: ['Total to pay', 'Total à payer', 'المبلغ المطلوب'],  requested: ['Under review', 'En cours d’étude', 'قيد المراجعة'], processing: ['Processing', 'En traitement', 'قيد المعالجة'], production: ['In production', 'En production', 'قيد التصنيع'], quality: ['Quality check', 'Contrôle qualité', 'فحص الجودة'], shipped: ['Shipped', 'Expédiée', 'تم الشحن'], customs: ['Customs', 'Douane', 'الجمارك'], delivery: ['Out for delivery', 'En livraison', 'خارج للتسليم'], delivered: ['Delivered', 'Livrée', 'تم التسليم'], cancelled: ['Cancelled', 'Annulée', 'ملغى'],
   sea: ['Sea freight', 'Fret maritime', 'شحن بحري'], air: ['Air freight', 'Fret aérien', 'شحن جوي'], rail: ['Rail freight', 'Fret ferroviaire', 'شحن بالقطار'], express: ['Express courier', 'Express', 'شحن سريع'], road: ['Road freight', 'Fret routier', 'شحن بري'],
@@ -138,4 +141,12 @@ const newOrder = (c, o) => tell(`New order ${o.no} from ${c.name}`, c.email, {
 });
 const test = () => tell('R2Y Global: test email', '', { title: 'Your emails work', lines: ['This is how emails from r2yglobal.com look. Clients now hear about invoices and order updates by email.'], button: 'Open the admin', url: `${SITE}/admin` });
 
-module.exports = { mailOn, TEAM, invoiceReady, orderMoved, orderEdited, newMessage, newOrder, test };
+// The same email a client gets when an order ships, with example details, to any address
+async function sample(to, lang) {
+  if (!mailOn()) return { state: 'off' };
+  const t = speak(lang), stage = t('shipped'), { company } = await S.settings();
+  const o = { no: 'R2Y-0000', mode: 'sea', carrier: 'COSCO', trackingNumber: 'TEST123456', eta: Date.now() + 30 * 864e5, status: 'shipped' };
+  return send({ to, replyTo: TEAM(), subject: t('tryS', t('stS', o.no, stage)), ...letter(lang, company, { title: t('stH', stage), stage: o.status, lines: [t('tryT'), t('stT', t('tryO'), stage)], facts: facts(t, o, lang), button: t('stB'), url: account(lang, 'home') }) });
+}
+
+module.exports = { mailOn, TEAM, invoiceReady, orderMoved, orderEdited, newMessage, newOrder, test, sample };

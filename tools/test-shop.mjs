@@ -127,6 +127,8 @@ try {
   is('draft invoice not emailed', mails.length, 3);
   is('invoice emailed in its language', [(await admin(shop, { action: 'sendInvoice', id: fr2.id })).emailed, mails[3].subject, mails[3].to[0], mails[3].text.includes('/fr/account#invoices'), mails[3].text.includes('5 janvier 2027')], ['sent', `Votre facture ${fr2.no} est prête`, 'a@x.test', true, true]);
   is('test email', [(await admin(shop, { action: 'testMail' })).emailed, mails[4].to[0]], ['sent', 'contact@r2yglobal.com']);
+  is('test email like a client gets', [(await admin(shop, { action: 'testMail', email: ' New@Client.test ', lang: 'fr' })).to, mails[5].to[0], mails[5].subject, mails[5].text.includes('e-mail de test'), mails[5].text.includes('/fr/account')], ['new@client.test', 'new@client.test', 'Test : Commande R2Y-0000 : Expédiée', true, true]);
+  is('test email needs a real address', (await admin(shop, { action: 'testMail', email: 'nobody' })).error, 'email');
   is('only the admin can send a test', (await amina(shop, { action: 'testMail' })).code, 401);
   mailBroken = true;
   const kept = await admin(shop, { action: 'orderStatus', id: r2.id, status: 'customs', email: '1' });

@@ -120,7 +120,7 @@
       return `${head('Settings')}<form data-form="settings" class="adm-panel adm-form"><h2>Bank details on invoices</h2><p class="adm-muted">Changes apply to new invoices. Invoices you already sent keep the details they were sent with.</p>
         <div class="form-grid">${f('b.accountName', 'Account name', b.accountName)}${f('b.bankName', 'Bank name', b.bankName)}${f('b.accountNumber', 'Account number or IBAN', b.accountNumber)}${f('b.swift', 'SWIFT / BIC', b.swift)}${f('b.bankCode', 'Bank code', b.bankCode, { hint: '(optional)' })}${f('b.bankAddress', 'Bank address', b.bankAddress, { hint: '(optional)' })}${f('b.extra', 'Other details', b.extra, { hint: '(optional, for example a second account)', full: true, area: 3 })}</div>
         <h2>Company details on invoices</h2><div class="form-grid">${f('c.name', 'Legal name', c.name, { need: true })}${f('c.registration', 'Business registration number', c.registration)}${f('c.address', 'Address', c.address)}${f('c.phone', 'Phone', c.phone)}${f('c.email', 'Email', c.email)}${f('c.website', 'Website', c.website)}</div><p class="adm-error" role="alert" hidden></p><button class="adm-btn adm-btn--primary">Save settings</button></form>
-        <section class="adm-panel adm-mail"><h2>Emails to clients ${db.settings.mailOn ? pill('paid', 'Connected') : pill('draft', 'Not connected')}</h2><p class="adm-muted">${db.settings.mailOn ? 'Clients are emailed when you send an invoice or update an order. You are emailed when a client sends an order or a message.' : 'Verify r2yglobal.com at resend.com, add its key in Vercel as RESEND_API_KEY, then redeploy.'}</p>${db.settings.mailOn ? `<div class="adm-actions">${act('test-mail', 'Send a test email')}</div><p id="mail-out" role="status"></p>` : ''}</section>`;
+        <section class="adm-panel adm-mail"><h2>Emails to clients ${db.settings.mailOn ? pill('paid', 'Connected') : pill('draft', 'Not connected')}</h2><p class="adm-muted">${db.settings.mailOn ? 'Clients are emailed when you send an invoice or update an order. You are emailed when a client sends an order or a message.' : 'Verify r2yglobal.com at resend.com, add its key in Vercel as RESEND_API_KEY, then redeploy.'}</p>${db.settings.mailOn ? `<form data-form="test-mail" class="adm-form"><p class="adm-muted">Send a test to see what clients receive. It is an example order, marked as a test.</p><div class="form-grid">${f('email', 'Send the test to', '', { type: 'email', need: true, attr: 'list="mail-list" placeholder="client@example.com" autocomplete="off"' })}${pick('lang', 'Language', [['en', 'English'], ['fr', 'French'], ['ar', 'Arabic']], 'en')}</div><datalist id="mail-list">${db.clients.filter((c) => c.email).map((c) => `<option value="${esc(c.email)}">${esc(c.name)}</option>`).join('')}</datalist><p class="adm-error" role="alert" hidden></p><button class="adm-btn">Send a test email</button><p id="mail-out" role="status"></p></form>` : ''}</section>`;
     },
   };
   const missing = (list) => `<p class="adm-empty">This record no longer exists. <a href="#${list}"><u>Go back</u></a></p>`;
@@ -204,7 +204,6 @@
     'new-client': () => clientForm(), 'edit-client': () => clientForm(client(here())),
     'new-order': (b) => orderForm({ clientId: b.dataset.client }), 'edit-order': () => orderForm(db.orders.find((o) => o.id === here())),
     close: () => dialog.close(),
-    async 'test-mail'(b) { b.disabled = true; const r = await call({ action: 'testMail' }); b.disabled = false; $('mail-out').textContent = !r.ok ? r.text : r.emailed === 'sent' ? `Sent to ${r.to}. Check the inbox, and the spam folder.` : `Not sent. ${r.why || ''}`; },
     'accept-order': () => run({ action: 'orderStatus', id: here(), status: 'processing', email: '1' }, 'orders', 'Order started. The client can follow it now'),
     async 'delete-order'() {
       if (!confirm('Delete this order and its pictures? The client won’t see it any more. This can’t be undone.')) return;
@@ -252,6 +251,12 @@
       const group = (p) => Object.fromEntries(Object.entries(d).filter(([k]) => k.startsWith(p)).map(([k, v]) => [k.slice(2), v]));
       const r = await call({ action: 'saveSettings', company: group('c.'), bank: group('b.') });
       if (r.ok) { db.settings = { ...r.settings, mailOn: db.settings.mailOn, hasBank: Boolean(r.settings.bank.bankName && r.settings.bank.accountNumber) }; dirty = false; draw(); toast('Settings saved'); }
+      return r;
+    },
+    'test-mail': async (d) => {
+      $('mail-out').textContent = 'Sending…';
+      const r = await call({ ...d, action: 'testMail' });
+      $('mail-out').textContent = !r.ok ? '' : r.emailed === 'sent' ? `Sent to ${r.to}. Check the inbox, and the spam folder.` : `Not sent. ${r.why || ''}`;
       return r;
     },
     invoice: async (d, id, form, how) => {
