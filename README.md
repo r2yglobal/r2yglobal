@@ -47,6 +47,8 @@ Do not edit those files by hand: the next build replaces them.
 
 ## Deploy on Vercel (via GitHub)
 
+Never name a script `build` in `package.json`: Vercel would run it, and `/tools` is not uploaded.
+
 1. Push this folder to a new GitHub repository.
 2. In Vercel: **Add New → Project → Import** the repository.
    Framework preset: **Other**. Leave the build command and output directory empty.
