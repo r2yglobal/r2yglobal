@@ -70,7 +70,26 @@
       </div>
     </section>
 
-    <!-- 3. Call to action -->
+    <!-- 3. How ordering works -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap how__in">
+        <div class="how__head">
+          <h2 id="how-title" data-split data-i18n="how.title"></h2>
+          <p class="lead" data-i18n="how.lead"></p>
+          <div class="btn-row"><a class="btn for-new" href="/account#signup" data-i18n="nav.signup"></a><a class="btn for-client" href="/account#new" data-i18n="how.new"></a><button type="button" class="btn btn--ghost" data-guide data-i18n="how.show"></button></div>
+        </div>
+        <ol class="how__steps">
+          <li><h3 data-i18n="how.1.t"></h3><p data-i18n="how.1.d"></p></li>
+          <li><h3 data-i18n="how.2.t"></h3><p data-i18n="how.2.d"></p></li>
+          <li><h3 data-i18n="how.3.t"></h3><p data-i18n="how.3.d"></p></li>
+          <li><h3 data-i18n="how.4.t"></h3><p data-i18n="how.4.d"></p></li>
+          <li><h3 data-i18n="how.5.t"></h3><p data-i18n="how.5.d"></p></li>
+          <li><h3 data-i18n="how.6.t"></h3><p data-i18n="how.6.d"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Call to action -->
     <section class="section">
       <div class="cta-band">
         <div class="cta-band__bg" data-parallax><img data-img="1494412574643-ff11b0a5c1c3" data-w="2000" alt=""></div>
@@ -94,6 +113,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script defer src="/js/main.js"></script>
+  <script defer src="/js/guide.js"></script>
   <script defer src="/js/v2.js"></script>
 </body>
 </html>

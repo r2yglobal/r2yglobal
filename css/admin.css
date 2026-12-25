@@ -152,3 +152,12 @@ body.admin { min-height: 100svh; }
   .adm-line button { grid-column: 3; grid-row: 2; align-self: end; }
   .adm-sum { justify-items: start; }
 }
+
+/* what a client asked for */
+.adm-ask { margin-top: 24px; }
+.adm-pics { display: flex; flex-wrap: wrap; gap: 12px; }
+.adm-pics img { width: 180px; height: 180px; object-fit: cover; border-radius: 12px; display: block; background: var(--bg-3); }
+@media (max-width: 600px) { .adm-pics img { width: 132px; height: 132px; } }
+.adm-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+.adm-check input { width: 18px; height: 18px; accent-color: var(--accent-soft); }
+.adm-mail { margin-top: 20px; }

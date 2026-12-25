@@ -232,6 +232,10 @@ write('llms.txt', `# ${SITE.name}
 
 ${SERVICES.map((k) => `- [${E(`svc.${k}.t`)}](${SITE.url}/services#${k}): ${E(`svc.${k}.d`)}`).join('\n')}
 
+## How ordering works
+
+${[1, 2, 3, 4, 5, 6].map((i) => `${i}. ${E(`how.${i}.t`)}: ${E(`how.${i}.d`)}`).join('\n')}
+
 ## Pages
 
 ${PAGES.map(([p, path]) => `- [${E(`nav.${p}`)}](${abs(path, 'en')}): ${E(`meta.${p}.d`)}`).join('\n')}

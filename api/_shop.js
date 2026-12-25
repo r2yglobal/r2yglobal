@@ -42,6 +42,20 @@ const clients = table('clients');
 const orders = table('orders');
 const invoices = table('invoices');
 
+// Product pictures sent by clients: JPEG only, made small in the browser, one record each
+const MAX_PICTURES = 3, MAX_PICTURE_BYTES = 400 * 1024;
+function pictureData(v) {
+  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(typeof v === 'string' && v.length < MAX_PICTURE_BYTES * 1.4 ? v : '');
+  const bytes = m && Buffer.from(m[1], 'base64');
+  if (!bytes || bytes.length > MAX_PICTURE_BYTES || bytes.length < 100 || bytes.readUIntBE(0, 3) !== 0xffd8ff) throw new Problem(400, 'picture');
+  return bytes.toString('base64');
+}
+const pictures = {
+  get: (id) => redis(['GET', `r2y:picture:${id}`]),
+  async add(data) { const id = newId(); await redis(['SET', `r2y:picture:${id}`, data]); return id; },
+  remove: (id) => redis(['DEL', `r2y:picture:${id}`]),
+};
+
 const newId = () => crypto.randomBytes(12).toString('hex');
 const now = () => new Date().toISOString();
 async function nextNumber(prefix) {
@@ -157,7 +171,7 @@ function handler(methods) {
 }
 
 module.exports = {
-  Problem, STAGES, CURRENCIES, MODES, BANK_KEYS, COMPANY, LINK_DAYS, clients, orders, invoices, newId, now, nextNumber, settings, hasBank,
+  Problem, STAGES, CURRENCIES, MODES, BANK_KEYS, COMPANY, LINK_DAYS, MAX_PICTURES, clients, orders, invoices, pictures, pictureData, newId, now, nextNumber, settings, hasBank,
   claimEmail, freeEmail, clientByEmail, profile, emailOf, createClient, publicClient, hashPassword, checkPassword, startSession, endSession,
   currentClient, createLink, useLink, dateOr, https, cents, handler, digest,
 };

@@ -3,6 +3,7 @@
 //   POST -> { action, … } see the list below
 const { isAuthed, readBody, clean } = require('../_lib');
 const S = require('../_shop');
+const mail = require('../_mail');
 
 const need = async (tbl, id) => { const row = await tbl.get(id); if (!row) throw new S.Problem(404, 'not_found'); return row; };
 const adminClient = ({ password, version, ...c }) => ({ ...c, hasPassword: Boolean(password) });
@@ -39,7 +40,8 @@ const actions = {
     };
     if (!o.title) throw new S.Problem(400, 'title');
     if (!old) Object.assign(o, { id: S.newId(), no: await S.nextNumber('R2Y'), createdAt: S.now(), status: 'processing', history: [{ status: 'processing', at: S.now(), note: '', location: '' }] });
-    return { order: await S.orders.save(o) };
+    await S.orders.save(o);
+    return { order: o, emailed: b.email ? await mail[old ? 'orderEdited' : 'orderMoved'](client, o) : 'no' };
   },
   async orderStatus(b) {
     const o = await need(S.orders, b.id);
@@ -47,7 +49,17 @@ const actions = {
     o.status = b.status;
     o.history.push({ status: b.status, at: S.now(), note: clean(b.note, 300), location: clean(b.location, 120) });
     o.updatedAt = S.now();
-    return { order: await S.orders.save(o) };
+    await S.orders.save(o);
+    return { order: o, emailed: b.email ? await mail.orderMoved(await S.clients.get(o.clientId), o) : 'no' };
+  },
+  // Only for orders that never started: a client's request, or a cancelled order without invoices
+  async deleteOrder(b) {
+    const o = await need(S.orders, b.id);
+    if (!['requested', 'cancelled'].includes(o.status)) throw new S.Problem(409, 'started');
+    if ((await S.invoices.all()).some((i) => i.orderId === o.id)) throw new S.Problem(409, 'has_invoice');
+    await S.orders.remove(o.id);
+    await Promise.all((o.pictures || []).map(S.pictures.remove));
+    return {};
   },
   async undoStatus(b) {
     const o = await need(S.orders, b.id);
@@ -90,7 +102,9 @@ const actions = {
     if (inv.status !== 'draft') throw new S.Problem(409, 'not_draft');
     if (inv.total <= 0) throw new S.Problem(400, 'total');
     if (!S.hasBank(s.bank) && !inv.payUrl) throw new S.Problem(400, 'no_bank');
-    return { invoice: await S.invoices.save(Object.assign(inv, { status: 'sent', sentAt: S.now(), company: s.company, bank: s.bank })) };
+    await S.invoices.save(Object.assign(inv, { status: 'sent', sentAt: S.now(), company: s.company, bank: s.bank }));
+    const c = await S.clients.get(inv.clientId);
+    return { invoice: inv, emailed: await mail.invoiceReady(c && { ...c, name: inv.to.name }, inv) };
   },
   async invoiceStatus(b) {
     const inv = await need(S.invoices, b.id), move = `${inv.status}>${b.status}`;
@@ -109,6 +123,7 @@ const actions = {
   },
 
   /* ---- settings ---- */
+  async testMail() { const r = await mail.test(); return { emailed: r.state, why: r.why, to: mail.TEAM() }; },
   async saveSettings(b) {
     const { redis } = require('../_lib');
     const take = (src, keys) => Object.fromEntries(keys.map((k) => [k, clean((src || {})[k], k === 'extra' ? 1000 : 300)]));
@@ -124,7 +139,7 @@ module.exports = S.handler({
   async GET(req) {
     guard(req);
     const [clients, orders, invoices, settings] = await Promise.all([S.clients.all(), S.orders.all(), S.invoices.all(), S.settings()]);
-    return { clients: clients.map(adminClient), orders, invoices, settings: { ...settings, hasBank: S.hasBank(settings.bank) } };
+    return { clients: clients.map(adminClient), orders, invoices, settings: { ...settings, hasBank: S.hasBank(settings.bank), mailOn: mail.mailOn() } };
   },
   async POST(req) {
     guard(req);

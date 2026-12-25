@@ -1,6 +1,7 @@
 /* Runs before first paint: sends visitors to their language, and hides text that is about to animate in. */
 (function () {
   var h = document.documentElement, L = ['en', 'fr', 'ar'];
+  try { if (localStorage.getItem('r2y-client')) h.classList.add('is-client'); } catch (e) {} // shows "My account" instead of "Create account"
   try {
     var path = location.pathname, base = path.replace(/^\/(fr|ar)(?=\/|$)/, '') || '/';
     var url = function (l) { return l === 'en' ? base : '/' + l + (base === '/' ? '' : base); };

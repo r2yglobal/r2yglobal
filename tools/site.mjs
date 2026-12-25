@@ -63,7 +63,7 @@ export const header = ({ page, lang, urls }) => `<header id="site-header" class=
       <nav class="nav" aria-label="Main">${nav(page)}</nav>
       <div class="header-tools">
         ${langs(lang, urls)}
-        <a class="acct" href="/account" data-i18n-aria="nav.account"${page === 'account' ? ' aria-current="page"' : ''}>${ICONS.user}</a>
+        <a class="acct" href="/account#signup"${page === 'account' ? ' aria-current="page"' : ''}>${ICONS.user}<span class="for-new long" data-i18n="nav.signup"></span><span class="for-new short" data-i18n="nav.join"></span><span class="for-client" data-i18n="nav.account"></span></a>
         <a class="btn" href="/contact" data-i18n="nav.quote"></a>
         <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="nav.menu"><span></span></button>
       </div>
@@ -72,9 +72,10 @@ export const header = ({ page, lang, urls }) => `<header id="site-header" class=
 
 export const footer = ({ page, lang, urls }) => `<footer id="site-footer" class="site-footer">
     <div class="wrap">
+      ${page === 'account' ? '' : `<div class="join for-new"><div><h2 data-i18n="acc.t"></h2><p data-i18n="acc.d"></p></div><div class="btn-row"><a class="btn" href="/account#signup" data-i18n="nav.signup"></a><a class="btn btn--ghost" href="/account" data-i18n="nav.signin"></a></div></div>`}
       <div class="footer-grid">
         <div class="footer-brand"><a class="logo" href="/">${logo}</a><p data-i18n="footer.tagline"></p></div>
-        <div><h4 data-i18n="footer.company"></h4><ul>${PAGES.map(([, h, k]) => `<li><a href="${h}" data-i18n="${k}"></a></li>`).join('')}<li><a href="/account" data-i18n="nav.account"></a></li></ul></div>
+        <div><h4 data-i18n="footer.company"></h4><ul>${PAGES.map(([, h, k]) => `<li><a href="${h}" data-i18n="${k}"></a></li>`).join('')}<li><a href="/#how" data-i18n="how.nav"></a></li><li><a href="/account" data-i18n="nav.account"></a></li></ul></div>
         <div><h4 data-i18n="footer.services"></h4><ul>${SERVICES.map((k) => `<li><a href="/services#${k}" data-i18n="svc.${k}.t"></a></li>`).join('')}</ul></div>
         <div><h4 data-i18n="footer.reach"></h4><ul>
           <li data-i18n="contact.address"></li>
@@ -93,6 +94,7 @@ export const footer = ({ page, lang, urls }) => `<footer id="site-footer" class=
     <div class="mobile-menu__top"><a class="logo" href="/">${logo}</a><button class="close" type="button" data-i18n="nav.close"></button></div>
     <nav aria-label="Mobile">${nav(page)}</nav>
     <div class="mobile-menu__foot">${langs(lang, urls)}
+      <a class="btn btn--ghost" href="/account#signup">${ICONS.user}<span class="for-new" data-i18n="nav.signup"></span><span class="for-client" data-i18n="nav.account"></span></a>
       <div class="btn-row"><a class="btn" href="/contact" data-i18n="nav.quote"></a><a class="btn btn--ghost" href="${SITE.whatsapp}" target="_blank" rel="noopener">${ICONS.whatsapp}<span data-i18n="hero.wa"></span></a></div>
     </div>
   </div>

@@ -58,8 +58,9 @@ Never name a script `build` in `package.json`: Vercel would run it, and `/tools`
    This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically. Without it, messages are not saved
    (the admin page shows a warning).
 5. **Redeploy** so the new variables are used.
-6. Optional: get an email copy of every message with [Resend](https://resend.com): add `RESEND_API_KEY`
-   (and `NOTIFY_FROM` once your domain is verified there).
+6. Emails (invoice ready, order updated, new order, new message) go through [Resend](https://resend.com): verify
+   r2yglobal.com there, add `RESEND_API_KEY` in Vercel, redeploy, then press Send a test email in Admin → Settings.
+   The texts are in `api/_mail.js`.
 7. Add your domain (for example `r2yglobal.com`) under **Settings → Domains**.
 
 See `.env.example` for every variable.
@@ -69,8 +70,12 @@ See `.env.example` for every variable.
 - Records live in the same Upstash Redis database as the messages. Without it, nobody can sign up.
 - **First step on the live site:** `/admin` → Settings → add the bank details. Invoices can't be sent without them
   (or without an online payment link on the invoice).
+- Clients can send an order from their account (name, description, quantity, up to 3 pictures, sea or air). It waits
+  in the admin as "New from client" until you press Start this order. Pictures are made small in the browser, kept in
+  the database, and open only for that client and the admin (`/api/picture`).
 - A sent invoice is locked and keeps the bank details it was sent with. Move it back to draft to change it.
-- The site does not email clients. The admin sends invoice and password links by WhatsApp or email.
+- Clients get an email when an invoice is sent, and when you change an order with "Email the client" ticked.
+  Password links are still sent by you, on WhatsApp or by email.
 - Still to do: Airwallex online payment. Until then, "Online payment link" on an invoice accepts any https link.
 
 ## Preview locally

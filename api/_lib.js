@@ -135,35 +135,7 @@ function clean(v, max) {
   return String(v == null ? '' : v).replace(/\u0000/g, '').trim().slice(0, max);
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-// Optional: email a copy of each new message through Resend (set RESEND_API_KEY).
-async function notifyByEmail(msg) {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return;
-  const to = process.env.NOTIFY_TO || 'contact@r2yglobal.com';
-  const from = process.env.NOTIFY_FROM || 'R2Y Global Website <onboarding@resend.dev>';
-  const rows = ['name', 'email', 'phone', 'company', 'country', 'service', 'lang']
-    .map((k) => `<tr><td style="padding:4px 12px 4px 0;color:#7a5a3a">${k}</td><td>${escapeHtml(msg[k] || '—')}</td></tr>`)
-    .join('');
-  try {
-    await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: msg.email,
-        subject: `New website message from ${msg.name}`,
-        html: `<table>${rows}</table><p style="white-space:pre-wrap">${escapeHtml(msg.message)}</p>`,
-      }),
-    });
-  } catch (_) { /* notification is best-effort */ }
-}
-
 module.exports = {
-  redis, redisConfig, parseCookies, store, isAuthed, createSession, sessionCookie, safeEqual, readBody, clientIp, clean, notifyByEmail,
+  redis, redisConfig, parseCookies, store, isAuthed, createSession, sessionCookie, safeEqual, readBody, clientIp, clean,
   SESSION_HOURS,
 };

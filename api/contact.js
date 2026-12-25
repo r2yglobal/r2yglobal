@@ -1,6 +1,7 @@
 // POST /api/contact — stores a "Send us a message" submission.
 const crypto = require('crypto');
-const { store, readBody, clientIp, clean, notifyByEmail } = require('./_lib');
+const { store, readBody, clientIp, clean } = require('./_lib');
+const { newMessage } = require('./_mail');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SERVICES = ['sourcing', 'quality', 'shipping', 'customs', 'warehousing', 'samples', 'other'];
@@ -47,6 +48,6 @@ module.exports = async (req, res) => {
     return res.status(500).json({ ok: false, error: 'server' });
   }
 
-  await notifyByEmail(msg);
+  await newMessage(msg);
   return res.status(200).json({ ok: true, id: msg.id });
 };

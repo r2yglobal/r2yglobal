@@ -12,10 +12,13 @@
     name: 'Enter a name.', email: 'Enter a valid email address.', email_taken: 'Another client already uses this email.', title: 'Enter the product name.', url: 'Links must start with https://',
     amount: 'Check the amounts: use numbers only, not below zero.', quantity: 'Check the quantities: they must be above zero.', description: 'Describe each product line.', total: 'The invoice total is zero. Add the product cost or fees first.',
     no_bank: 'Add your bank details in Settings before sending, or put an online payment link on this invoice.', in_use: 'This client has orders or invoices, so they can’t be deleted.', order: 'That order belongs to another client.',
+    started: 'Only a new or cancelled order can be deleted.', has_invoice: 'This order has an invoice, so it can’t be deleted.',
     not_draft: 'This invoice was already sent. Move it back to draft to change it.', not_found: 'This record no longer exists. Refresh the page.', storage: 'Storage isn’t connected in Vercel.', unauthorized: 'Your session ended. Refresh the page and sign in again.',
   };
   function toast(text) { const e = $('toast'); e.textContent = text; e.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { e.hidden = true; }, 3200); }
+  let changes = 0;
   async function call(body) {
+    if (body) changes += 1;
     try {
       const r = await fetch('/api/admin/shop', { credentials: 'same-origin', method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
       const d = await r.json();
@@ -24,20 +27,22 @@
     } catch (_) { return { ok: false, text: 'Couldn’t reach the server. Check your connection and try again.' }; }
   }
   const put = (kind, row) => { const i = db[kind].findIndex((x) => x.id === row.id); if (i < 0) db[kind].unshift(row); else db[kind][i] = row; };
+  const mailed = (r) => ({ sent: '. The client got an email', failed: '. The email could not be sent' }[r.emailed] || '');
+  const tellBox = () => (db.settings.mailOn ? '<label class="adm-check"><input type="checkbox" name="email" value="1" checked> Email the client about this</label>' : '');
   async function run(body, kind, done) { // send a change, keep the answer, redraw
     const r = await call(body);
     if (!r.ok) { toast(r.text); return null; }
     const row = r[kind.slice(0, -1)];
     if (row) put(kind, row);
     dirty = false; draw();
-    if (done) toast(done);
+    if (done) toast(done + mailed(r));
     return row || r;
   }
 
   /* ---------- pieces ---------- */
   const client = (id) => db.clients.find((c) => c.id === id) || { name: 'Deleted client' };
   const pill = (s, text) => `<span class="pt-pill pt-pill--${s}">${esc(text)}</span>`;
-  const orderPill = (o) => pill(o.status === 'delivered' ? 'paid' : o.status === 'cancelled' ? 'cancelled' : 'on', t(`s.${o.status}`));
+  const orderPill = (o) => o.status === 'requested' ? pill('check', 'New from client') : pill(o.status === 'delivered' ? 'paid' : o.status === 'cancelled' ? 'cancelled' : 'on', t(`s.${o.status}`));
   const invPill = (i) => { const s = P.state(i); return pill(s, { sent: 'Waiting for payment', check: 'Client says paid', late: 'Overdue' }[s] || t(`st.${s}`)); };
   const f = (name, label, value, o = {}) => `<div class="field${o.full ? ' field--full' : ''}"><label for="a-${name}">${label}${o.hint ? ` <small>${o.hint}</small>` : ''}</label>${o.area ? `<textarea id="a-${name}" name="${name}" rows="${o.area}">${esc(value)}</textarea>` : `<input id="a-${name}" name="${name}" type="${o.type || 'text'}" value="${esc(value)}"${o.need ? ' required' : ''}${o.attr ? ` ${o.attr}` : ''}>`}</div>`;
   const pick = (name, label, options, value, o = {}) => `<div class="field"><label for="a-${name}">${label}</label><select id="a-${name}" name="${name}"${o.need ? ' required' : ''}>${options.map(([v, l]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
@@ -52,14 +57,16 @@
   const sums = (list) => { const s = {}; list.forEach((i) => { s[i.currency] = (s[i.currency] || 0) + i.total; }); return Object.entries(s).map(([c, n]) => money(n, c)).join('<br>') || '0'; };
   const bankWarn = () => (db.settings.hasBank ? '' : `<div class="adm-banner">Your bank details are missing, so invoices can’t be sent yet. <a href="#settings"><u>Add them in Settings</u></a></div>`);
 
+  const asked = () => db.orders.filter((o) => o.status === 'requested');
+
   /* ---------- pages ---------- */
   const pages = {
     overview() {
       const open = db.invoices.filter((i) => i.status === 'sent'), check = open.filter((i) => i.notice), late = open.filter((i) => P.state(i) === 'late'), month = today().slice(0, 7);
-      const moving = db.orders.filter((o) => !['delivered', 'cancelled'].includes(o.status));
+      const moving = db.orders.filter((o) => STAGES.includes(o.status) && o.status !== 'delivered'), fresh = asked();
       return `${head('Overview', act('new-client', 'New client') + act('new-order', 'New order') + go('#invoice/new', 'New invoice', 'primary'))}${bankWarn()}
         <div class="adm-stats">${[[moving.length, 'Active orders'], [db.orders.filter((o) => ['shipped', 'customs', 'delivery'].includes(o.status)).length, 'Shipping now'], [sums(open), 'Waiting for payment'], [sums(db.invoices.filter((i) => i.status === 'paid' && (i.paidAt || '').startsWith(month))), 'Paid this month']].map(([n, l]) => `<div class="adm-stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-        ${check.length ? `<section class="adm-sec"><h2>Payments to check</h2>${rows(check.map(invRow))}</section>` : ''}${late.length ? `<section class="adm-sec"><h2>Overdue invoices</h2>${rows(late.map(invRow))}</section>` : ''}
+        ${fresh.length ? `<section class="adm-sec"><h2>New orders from clients</h2>${rows(fresh.map(orderRow))}</section>` : ''}${check.length ? `<section class="adm-sec"><h2>Payments to check</h2>${rows(check.map(invRow))}</section>` : ''}${late.length ? `<section class="adm-sec"><h2>Overdue invoices</h2>${rows(late.map(invRow))}</section>` : ''}
         <section class="adm-sec"><h2>Active orders</h2>${rows(moving.slice(0, 8).map(orderRow), 'No active orders. Add a client, then open their first order.')}</section>`;
     },
     orders() {
@@ -68,10 +75,14 @@
     order(id) {
       const o = db.orders.find((x) => x.id === id); if (!o) return missing('orders');
       const c = client(o.clientId), next = STAGES[STAGES.indexOf(o.status) + 1] || o.status, inv = db.invoices.filter((i) => i.orderId === id);
-      const facts = [['Client', `<a href="#client/${o.clientId}">${esc(c.name)}</a>`], ['Quantity', esc(o.quantity)], ['Transport', esc(t(`m.${o.mode}`))], ['From', esc(o.origin)], ['To', esc(o.destination)], ['Carrier', esc(o.carrier)], ['Tracking number', esc(o.trackingNumber)], ['Estimated arrival', day(o.eta)]].filter(([, v]) => v);
-      return `<a class="adm-crumb" href="#orders">All orders</a>${head(esc(o.title), act('edit-order', 'Edit order') + go(`#invoice/new/${id}`, 'Create invoice', 'primary'), `${esc(o.no)} ${orderPill(o)}`)}
+      const facts = [['Client', `<a href="#client/${o.clientId}">${esc(c.name)}</a>`], ['Quantity', esc(o.quantity)], ['Transport', esc(t(`m.${o.mode}`))], ['Received', o.source === 'client' ? day(o.createdAt) : ''], ['From', esc(o.origin)], ['To', esc(o.destination)], ['Carrier', esc(o.carrier)], ['Tracking number', esc(o.trackingNumber)], ['Estimated arrival', day(o.eta)]].filter(([, v]) => v);
+      const isNew = o.status === 'requested', digits = (c.phone || '').replace(/\D/g, ''), pics = (o.pictures || []).map((_, i) => `/api/picture?order=${id}&n=${i}`);
+      const hello = { en: `Hello ${c.name}, thank you for your order ${o.no} (${o.title}).`, fr: `Bonjour ${c.name}, merci pour votre commande ${o.no} (${o.title}).`, ar: `مرحبًا ${c.name}، شكرًا على طلبك ${o.no} (${o.title}).` }[c.lang || 'en'];
+      return `<a class="adm-crumb" href="#orders">All orders</a>${head(esc(o.title), (isNew ? act('accept-order', 'Start this order', 'primary') : '') + act('edit-order', 'Edit order') + go(`#invoice/new/${id}`, 'Create invoice', isNew ? '' : 'primary') + (['requested', 'cancelled'].includes(o.status) && !inv.length ? act('delete-order', 'Delete order', 'danger') : ''), `${esc(o.no)} ${orderPill(o)}`)}
+        ${isNew ? `<div class="adm-banner adm-banner--info">${esc(c.name)} sent this order from their account. Agree the price with them, then press <b>Start this order</b> to begin tracking.</div>` : ''}
+        ${o.source === 'client' ? `<section class="adm-panel adm-ask"><h2>What the client wants</h2><p class="pt-desc" dir="auto">${esc(o.description)}</p>${pics.length ? `<div class="adm-pics">${pics.map((p, i) => `<a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="Product picture ${i + 1}"></a>`).join('')}</div>` : '<p class="adm-muted">No picture was added.</p>'}<div class="adm-actions">${digits.length > 6 ? `<a class="adm-btn" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${encodeURIComponent(hello)}">Message on WhatsApp</a>` : ''}${c.email ? `<a class="adm-btn" href="mailto:${esc(c.email)}?subject=${encodeURIComponent(`${o.no}, R2Y Global`)}&body=${encodeURIComponent(hello)}">Send an email</a>` : ''}</div></section>` : ''}
         <div class="adm-two"><section class="adm-panel"><h2>Update tracking</h2><p class="adm-muted">The client sees this in their account straight away.</p>
-          <form data-form="stage" data-id="${id}">${pick('status', 'New stage', [...STAGES, 'cancelled'].map((s) => [s, t(`s.${s}`)]), next)}${f('location', 'Location', '', { hint: '(optional)', attr: 'placeholder="For example Yantian port"' })}${f('note', 'Note for the client', '', { hint: '(optional)', full: true })}<button class="adm-btn adm-btn--primary">Update tracking</button></form>
+          <form data-form="stage" data-id="${id}">${pick('status', 'New stage', [...STAGES, 'cancelled'].map((s) => [s, t(`s.${s}`)]), next)}${f('location', 'Location', '', { hint: '(optional)', attr: 'placeholder="For example Yantian port"' })}${f('note', 'Note for the client', '', { hint: '(optional)', full: true })}${tellBox()}<button class="adm-btn adm-btn--primary">Update tracking</button></form>
           <ol class="pt-log">${[...o.history].reverse().map((h, i) => `<li><b>${esc(t(`s.${h.status}`))}</b><time>${day(h.at)}${h.location ? `, ${esc(h.location)}` : ''}</time>${h.note ? `<p>${esc(h.note)}</p>` : ''}${i === 0 && o.history.length > 1 ? `<button type="button" class="adm-link" data-act="undo-stage">Undo this update</button>` : ''}</li>`).join('')}</ol></section>
           <section class="adm-panel"><h2>Order details</h2><dl class="pt-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${o.note ? `<div class="pt-note"><b>Note for the client</b><p>${esc(o.note)}</p></div>` : ''}<h2>Invoices</h2>${rows(inv.map(invRow), 'No invoice for this order yet.')}</section></div>`;
     },
@@ -88,7 +99,7 @@
       return `<a class="adm-crumb" href="#invoices">All invoices</a>${head(esc(i.no), go(`/invoice?id=${id}&lang=${i.lang}`, 'View and print', 'primary'), invPill(i))}
         ${i.status === 'sent' && i.notice ? `<div class="adm-banner adm-banner--info">${esc(c.name)} says this was paid on ${day(i.notice.at)}${i.notice.reference ? `, reference <b>${esc(i.notice.reference)}</b>` : ''}. Check your bank account before you mark it as paid.</div>` : ''}
         <div class="adm-two"><section class="adm-panel"><h2>Details</h2><dl class="pt-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
-        <section class="adm-panel">${i.status === 'sent' ? `<h2>Tell the client</h2><p class="adm-muted">The invoice is in their account. The website doesn’t email clients yet, so send them the link.</p><div class="adm-actions">${digits.length > 6 ? `<a class="adm-btn" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${encodeURIComponent(say)}">Send on WhatsApp</a>` : ''}<a class="adm-btn" href="mailto:${esc(i.to.email || c.email)}?subject=${encodeURIComponent(`${i.no}, R2Y Global`)}&body=${encodeURIComponent(say)}">Send by email</a></div>
+        <section class="adm-panel">${i.status === 'sent' ? `<h2>Tell the client</h2><p class="adm-muted">The invoice is in their account. ${db.settings.mailOn ? 'They were emailed when you sent it. You can also send the link yourself.' : 'Emails aren’t connected yet, so send them the link.'}</p><div class="adm-actions">${digits.length > 6 ? `<a class="adm-btn" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${encodeURIComponent(say)}">Send on WhatsApp</a>` : ''}<a class="adm-btn" href="mailto:${esc(i.to.email || c.email)}?subject=${encodeURIComponent(`${i.no}, R2Y Global`)}&body=${encodeURIComponent(say)}">Send by email</a></div>
           <h2>Record the payment</h2><form data-form="paid" data-id="${id}">${f('paidAt', 'Received on', today(), { type: 'date', need: true })}${f('reference', 'Reference', i.notice ? i.notice.reference : '', { hint: '(optional)' })}<button class="adm-btn adm-btn--primary">Mark as paid</button></form>
           <h2>Change it</h2><div class="adm-actions">${act('inv-draft', 'Move back to draft')}${act('inv-cancel', 'Cancel invoice', 'danger')}</div>` : i.status === 'paid' ? `<h2>Paid</h2><p class="adm-muted">Marked by mistake?</p><div class="adm-actions">${act('inv-unpaid', 'Mark as not paid')}</div>` : '<h2>Cancelled</h2><p class="adm-muted">The client no longer sees this invoice.</p>'}</section></div>`;
     },
@@ -108,7 +119,8 @@
       const { company: c, bank: b } = db.settings;
       return `${head('Settings')}<form data-form="settings" class="adm-panel adm-form"><h2>Bank details on invoices</h2><p class="adm-muted">Changes apply to new invoices. Invoices you already sent keep the details they were sent with.</p>
         <div class="form-grid">${f('b.accountName', 'Account name', b.accountName)}${f('b.bankName', 'Bank name', b.bankName)}${f('b.accountNumber', 'Account number or IBAN', b.accountNumber)}${f('b.swift', 'SWIFT / BIC', b.swift)}${f('b.bankCode', 'Bank code', b.bankCode, { hint: '(optional)' })}${f('b.bankAddress', 'Bank address', b.bankAddress, { hint: '(optional)' })}${f('b.extra', 'Other details', b.extra, { hint: '(optional, for example a second account)', full: true, area: 3 })}</div>
-        <h2>Company details on invoices</h2><div class="form-grid">${f('c.name', 'Legal name', c.name, { need: true })}${f('c.registration', 'Business registration number', c.registration)}${f('c.address', 'Address', c.address)}${f('c.phone', 'Phone', c.phone)}${f('c.email', 'Email', c.email)}${f('c.website', 'Website', c.website)}</div><p class="adm-error" role="alert" hidden></p><button class="adm-btn adm-btn--primary">Save settings</button></form>`;
+        <h2>Company details on invoices</h2><div class="form-grid">${f('c.name', 'Legal name', c.name, { need: true })}${f('c.registration', 'Business registration number', c.registration)}${f('c.address', 'Address', c.address)}${f('c.phone', 'Phone', c.phone)}${f('c.email', 'Email', c.email)}${f('c.website', 'Website', c.website)}</div><p class="adm-error" role="alert" hidden></p><button class="adm-btn adm-btn--primary">Save settings</button></form>
+        <section class="adm-panel adm-mail"><h2>Emails to clients ${db.settings.mailOn ? pill('paid', 'Connected') : pill('draft', 'Not connected')}</h2><p class="adm-muted">${db.settings.mailOn ? 'Clients are emailed when you send an invoice or update an order. You are emailed when a client sends an order or a message.' : 'Verify r2yglobal.com at resend.com, add its key in Vercel as RESEND_API_KEY, then redeploy.'}</p>${db.settings.mailOn ? `<div class="adm-actions">${act('test-mail', 'Send a test email')}</div><p id="mail-out" role="status"></p>` : ''}</section>`;
     },
   };
   const missing = (list) => `<p class="adm-empty">This record no longer exists. <a href="#${list}"><u>Go back</u></a></p>`;
@@ -152,7 +164,7 @@
     dialog.showModal();
   }
   const clientForm = (c = {}) => openForm('client', c.id ? 'Edit client' : 'New client', `${f('name', 'Full name', c.name, { need: true })}${f('phone', 'Phone or WhatsApp', c.phone, { type: 'tel', hint: '(with country code)' })}${f('email', 'Email', c.email, { type: 'email', need: true, hint: '(they sign in with it)' })}${f('company', 'Company', c.company, { hint: '(optional)' })}${f('address', 'Location', c.address)}${f('country', 'Country', c.country)}${c.id ? '' : pick('lang', 'Language', Object.entries(LANG), 'en')}`, c);
-  const orderForm = (o = {}) => (db.clients.length ? openForm('order', o.id ? 'Edit order' : 'New order', `${pick('clientId', 'Client', [['', 'Choose a client'], ...db.clients.map((c) => [c.id, c.name])], o.clientId, { need: true })}${f('title', 'Product', o.title, { need: true })}${f('quantity', 'Quantity', o.quantity, { hint: '(optional)' })}${pick('mode', 'Transport', ['sea', 'air', 'rail', 'express', 'road'].map((m) => [m, t(`m.${m}`)]), o.mode || 'sea')}${f('origin', 'From', o.origin ?? 'Shenzhen, China')}${f('destination', 'To', o.destination)}${f('carrier', 'Carrier', o.carrier, { hint: '(optional)' })}${f('trackingNumber', 'Tracking number', o.trackingNumber, { hint: '(optional)' })}${f('trackingUrl', 'Tracking link', o.trackingUrl, { type: 'url', hint: '(optional)', attr: 'placeholder="https://"' })}${f('eta', 'Estimated arrival', o.eta, { type: 'date', hint: '(optional)' })}${f('note', 'Note for the client', o.note, { hint: '(optional)', full: true, area: 2 })}`, o) : (toast('Add the client first'), clientForm()));
+  const orderForm = (o = {}) => (db.clients.length ? openForm('order', o.id ? 'Edit order' : 'New order', `${pick('clientId', 'Client', [['', 'Choose a client'], ...db.clients.map((c) => [c.id, c.name])], o.clientId, { need: true })}${f('title', 'Product', o.title, { need: true })}${f('quantity', 'Quantity', o.quantity, { hint: '(optional)' })}${pick('mode', 'Transport', ['sea', 'air', 'rail', 'express', 'road'].map((m) => [m, t(`m.${m}`)]), o.mode || 'sea')}${f('origin', 'From', o.origin ?? 'Shenzhen, China')}${f('destination', 'To', o.destination)}${f('carrier', 'Carrier', o.carrier, { hint: '(optional)' })}${f('trackingNumber', 'Tracking number', o.trackingNumber, { hint: '(optional)' })}${f('trackingUrl', 'Tracking link', o.trackingUrl, { type: 'url', hint: '(optional)', attr: 'placeholder="https://"' })}${f('eta', 'Estimated arrival', o.eta, { type: 'date', hint: '(optional)' })}${f('note', 'Note for the client', o.note, { hint: '(optional)', full: true, area: 2 })}${tellBox()}`, o) : (toast('Add the client first'), clientForm()));
 
   /* ---------- drawing ---------- */
   function draw() {
@@ -161,6 +173,7 @@
     $('inbox').hidden = !inbox; root.hidden = inbox;
     const tab = { order: 'orders', invoice: 'invoices', client: 'clients' }[view] || view;
     $('adm-nav').querySelectorAll('a').forEach((a) => { if (a.hash === `#${inbox ? 'messages' : tab}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('nav-orders').textContent = asked().length; $('nav-orders').hidden = !asked().length;
     if (!inbox) { root.innerHTML = pages[view](id, extra); total(); }
   }
   async function load() {
@@ -168,6 +181,22 @@
     if (!r.ok) { root.innerHTML = `<p class="adm-empty">${esc(r.text)}</p>`; return; }
     db = r; draw();
   }
+  // New client orders appear by themselves: look once a minute and when the tab is opened again,
+  // and never redraw while something is being typed.
+  let looking = false;
+  async function look() {
+    if (!db || looking || document.hidden) return;
+    looking = true;
+    const before = changes, r = await call(); looking = false;
+    if (!r.ok || !db || changes !== before) return; // something was saved meanwhile: this answer is old
+    const known = new Set(db.orders.map((o) => o.id)), fresh = r.orders.filter((o) => o.status === 'requested' && !known.has(o.id));
+    const typing = dirty || dialog.open || (root.contains(document.activeElement) && document.activeElement.matches('input, select, textarea')) || [...root.querySelectorAll('[data-form=stage] input')].some((i) => i.value);
+    const [page] = location.hash.slice(1).split('/');
+    if (typing || page === 'invoice' || page === 'settings') { if (fresh.length) { db.orders.unshift(...fresh); db.clients = r.clients; $('nav-orders').textContent = asked().length; $('nav-orders').hidden = false; } } else { db = r; draw(); }
+    if (fresh.length) toast(fresh.length === 1 ? `New order from ${client(fresh[0].clientId).name}` : `${fresh.length} new orders from clients`);
+  }
+  setInterval(look, 60000);
+  document.addEventListener('visibilitychange', look);
 
   /* ---------- events ---------- */
   const here = () => location.hash.slice(1).split('/')[1];
@@ -175,6 +204,14 @@
     'new-client': () => clientForm(), 'edit-client': () => clientForm(client(here())),
     'new-order': (b) => orderForm({ clientId: b.dataset.client }), 'edit-order': () => orderForm(db.orders.find((o) => o.id === here())),
     close: () => dialog.close(),
+    async 'test-mail'(b) { b.disabled = true; const r = await call({ action: 'testMail' }); b.disabled = false; $('mail-out').textContent = !r.ok ? r.text : r.emailed === 'sent' ? `Sent to ${r.to}. Check the inbox, and the spam folder.` : `Not sent. ${r.why || ''}`; },
+    'accept-order': () => run({ action: 'orderStatus', id: here(), status: 'processing', email: '1' }, 'orders', 'Order started. The client can follow it now'),
+    async 'delete-order'() {
+      if (!confirm('Delete this order and its pictures? The client won’t see it any more. This can’t be undone.')) return;
+      const id = here(), r = await call({ action: 'deleteOrder', id });
+      if (!r.ok) { toast(r.text); return; }
+      db.orders = db.orders.filter((o) => o.id !== id); location.hash = '#orders'; toast('Order deleted');
+    },
     'undo-stage': () => run({ action: 'undoStatus', id: here() }, 'orders', 'Last update removed'),
     'inv-draft': () => run({ action: 'invoiceStatus', id: here(), status: 'draft' }, 'invoices', 'Moved to draft. The client can’t see it now'),
     'inv-unpaid': () => run({ action: 'invoiceStatus', id: here(), status: 'sent' }, 'invoices', 'Marked as not paid'),
@@ -208,13 +245,13 @@
 
   const forms = {
     client: async (d, id) => { const r = await call({ ...d, action: 'saveClient', id }); if (r.ok) { put('clients', r.client); dialog.close(); if (!id && !location.hash.startsWith('#invoice/new')) location.hash = `#client/${r.client.id}`; draw(); toast('Client saved'); } return r; },
-    order: async (d, id) => { const r = await call({ ...d, action: 'saveOrder', id }); if (r.ok) { put('orders', r.order); dialog.close(); location.hash = `#order/${r.order.id}`; draw(); toast('Order saved'); } return r; },
+    order: async (d, id) => { const r = await call({ ...d, action: 'saveOrder', id }); if (r.ok) { put('orders', r.order); dialog.close(); location.hash = `#order/${r.order.id}`; draw(); toast(`Order saved${mailed(r)}`); } return r; },
     stage: async (d, id) => { await run({ ...d, action: 'orderStatus', id }, 'orders', 'Tracking updated'); return { ok: true }; },
     paid: async (d, id) => { await run({ ...d, action: 'invoiceStatus', status: 'paid', id }, 'invoices', 'Invoice marked as paid'); return { ok: true }; },
     settings: async (d) => {
       const group = (p) => Object.fromEntries(Object.entries(d).filter(([k]) => k.startsWith(p)).map(([k, v]) => [k.slice(2), v]));
       const r = await call({ action: 'saveSettings', company: group('c.'), bank: group('b.') });
-      if (r.ok) { db.settings = { ...r.settings, hasBank: Boolean(r.settings.bank.bankName && r.settings.bank.accountNumber) }; dirty = false; draw(); toast('Settings saved'); }
+      if (r.ok) { db.settings = { ...r.settings, mailOn: db.settings.mailOn, hasBank: Boolean(r.settings.bank.bankName && r.settings.bank.accountNumber) }; dirty = false; draw(); toast('Settings saved'); }
       return r;
     },
     invoice: async (d, id, form, how) => {
@@ -224,7 +261,7 @@
       localStorage.setItem('r2y-cur', saved.currency);
       if (how === 'send') { r = await call({ action: 'sendInvoice', id: saved.id }); if (r.ok) put('invoices', r.invoice); }
       history.replaceState(null, '', `#invoice/${saved.id}`); draw(); scrollTo(0, 0);
-      if (r.ok) { toast(how === 'send' ? 'Invoice sent to the client’s account' : 'Draft saved'); return r; }
+      if (r.ok) { toast(how === 'send' ? `Invoice sent to the client’s account${mailed(r)}` : 'Draft saved'); return r; }
       toast(`Saved as a draft. ${r.text}`); return { ok: true };
     },
   };

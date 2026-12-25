@@ -15,7 +15,10 @@ window.R2Y_I18N = {
     'meta.nf': "Page not found — R2Y Global",
 
     'pay.title': 'We accept', 'pay.bank': 'Bank transfer', 'pay.card': 'Card',
-    'nav.account': 'My account', 'meta.account': 'Client account — R2Y Global', 'meta.account.d': 'Sign in to your R2Y Global account to follow your orders, read your invoices and pay them.',
+    'how.nav': 'How it works', 'how.title': 'How to order with R2Y', 'how.lead': 'Six steps, from your first message to your door. You do everything from your account.', 'how.show': 'Show me around', 'how.new': 'New order',
+    'how.1.t': 'Create your free account', 'how.1.d': 'Your name, email, country and phone number are all we need.', 'how.2.t': 'Send your order', 'how.2.d': 'Add the product name, a description and up to three pictures, then choose sea or air freight.', 'how.3.t': 'Agree the price', 'how.3.d': 'We check your request and contact you with the price. Nothing starts until you agree.', 'how.4.t': 'Pay your invoice', 'how.4.d': 'Your invoice appears in your account with the payment details. Tell us there when you’ve paid.', 'how.5.t': 'Follow every step', 'how.5.d': 'Production, quality check, shipping, customs: your account shows where your order is.', 'how.6.t': 'Receive your goods', 'how.6.d': 'We deliver to your door, warehouse or shop.',
+    'nav.account': 'My account', 'nav.signup': 'Create account', 'nav.join': 'Sign up', 'nav.signin': 'Sign in',
+    'acc.t': 'Follow every order from your own account', 'acc.d': 'Create a free account to track your orders and find all your invoices in one place.', 'meta.account': 'Client account — R2Y Global', 'meta.account.d': 'Sign in to your R2Y Global account to follow your orders, read your invoices and pay them.',
     'nav.home': 'Home', 'nav.services': 'Services', 'nav.about': 'About us', 'nav.blog': 'Blog', 'nav.contact': 'Contact',
     'nav.quote': 'Get a quote', 'nav.menu': 'Menu', 'nav.close': 'Close', 'nav.lang': 'Language',
 
@@ -166,7 +169,10 @@ window.R2Y_I18N = {
     'meta.nf': "Page introuvable — R2Y Global",
 
     'pay.title': 'Paiements acceptés', 'pay.bank': 'Virement bancaire', 'pay.card': 'Carte bancaire',
-    'nav.account': 'Mon compte', 'meta.account': 'Espace client — R2Y Global', 'meta.account.d': 'Connectez-vous à votre compte R2Y Global pour suivre vos commandes, consulter vos factures et les régler.',
+    'how.nav': 'Comment ça marche', 'how.title': 'Comment commander avec R2Y', 'how.lead': 'Six étapes, de votre demande à la livraison. Tout se passe dans votre compte.', 'how.show': 'Faire la visite', 'how.new': 'Nouvelle commande',
+    'how.1.t': 'Créez votre compte gratuit', 'how.1.d': 'Il suffit de votre nom, votre e-mail, votre pays et votre numéro de téléphone.', 'how.2.t': 'Envoyez votre commande', 'how.2.d': 'Indiquez le produit, une description et jusqu’à trois photos, puis choisissez le fret maritime ou aérien.', 'how.3.t': 'Convenez du prix', 'how.3.d': 'Nous étudions votre demande et vous communiquons le prix. Rien ne commence sans votre accord.', 'how.4.t': 'Réglez votre facture', 'how.4.d': 'Votre facture apparaît dans votre compte avec les informations de paiement. Prévenez-nous une fois le paiement effectué.', 'how.5.t': 'Suivez chaque étape', 'how.5.d': 'Production, contrôle qualité, transport, douane : votre compte indique où en est votre commande.', 'how.6.t': 'Recevez vos produits', 'how.6.d': 'Nous livrons à votre porte, votre entrepôt ou votre boutique.',
+    'nav.account': 'Mon compte', 'nav.signup': 'Créer un compte', 'nav.join': 'S’inscrire', 'nav.signin': 'Se connecter',
+    'acc.t': 'Suivez chaque commande depuis votre compte', 'acc.d': 'Créez un compte gratuit pour suivre vos commandes et retrouver toutes vos factures au même endroit.', 'meta.account': 'Espace client — R2Y Global', 'meta.account.d': 'Connectez-vous à votre compte R2Y Global pour suivre vos commandes, consulter vos factures et les régler.',
     'nav.home': 'Accueil', 'nav.services': 'Services', 'nav.about': 'À propos', 'nav.blog': 'Blog', 'nav.contact': 'Contact',
     'nav.quote': 'Demander un devis', 'nav.menu': 'Menu', 'nav.close': 'Fermer', 'nav.lang': 'Langue',
 
@@ -317,7 +323,10 @@ window.R2Y_I18N = {
     'meta.nf': "الصفحة غير موجودة — R2Y Global",
 
     'pay.title': 'طرق الدفع المقبولة', 'pay.bank': 'تحويل بنكي', 'pay.card': 'بطاقة بنكية',
-    'nav.account': 'حسابي', 'meta.account': 'حساب العميل — R2Y Global', 'meta.account.d': 'سجّل الدخول إلى حسابك في R2Y Global لمتابعة طلباتك والاطلاع على فواتيرك ودفعها.',
+    'how.nav': 'كيف نعمل', 'how.title': 'كيف تطلب مع R2Y', 'how.lead': 'ست خطوات، من طلبك الأول حتى باب متجرك، وكل شيء من حسابك.', 'how.show': 'خذني في جولة', 'how.new': 'طلب جديد',
+    'how.1.t': 'أنشئ حسابك المجاني', 'how.1.d': 'نحتاج فقط إلى اسمك وبريدك الإلكتروني وبلدك ورقم هاتفك.', 'how.2.t': 'أرسل طلبك', 'how.2.d': 'أضف اسم المنتج ووصفه وحتى ثلاث صور، ثم اختر الشحن البحري أو الجوي.', 'how.3.t': 'اتفق معنا على السعر', 'how.3.d': 'ندرس طلبك ونتواصل معك بالسعر، ولا نبدأ أي شيء قبل موافقتك.', 'how.4.t': 'ادفع فاتورتك', 'how.4.d': 'تظهر الفاتورة في حسابك مع بيانات الدفع. أخبرنا من هناك بعد إتمام الدفع.', 'how.5.t': 'تابع كل مرحلة', 'how.5.d': 'التصنيع وفحص الجودة والشحن والجمارك: يوضح لك حسابك أين وصل طلبك.', 'how.6.t': 'استلم بضاعتك', 'how.6.d': 'نوصلها إلى بابك أو مستودعك أو متجرك.',
+    'nav.account': 'حسابي', 'nav.signup': 'إنشاء حساب', 'nav.join': 'سجّل الآن', 'nav.signin': 'تسجيل الدخول',
+    'acc.t': 'تابع كل طلب من حسابك الخاص', 'acc.d': 'أنشئ حسابًا مجانيًا لمتابعة طلباتك والعثور على جميع فواتيرك في مكان واحد.', 'meta.account': 'حساب العميل — R2Y Global', 'meta.account.d': 'سجّل الدخول إلى حسابك في R2Y Global لمتابعة طلباتك والاطلاع على فواتيرك ودفعها.',
     'nav.home': 'الرئيسية', 'nav.services': 'الخدمات', 'nav.about': 'من نحن', 'nav.blog': 'المدونة', 'nav.contact': 'تواصل معنا',
     'nav.quote': 'اطلب عرض سعر', 'nav.menu': 'القائمة', 'nav.close': 'إغلاق', 'nav.lang': 'اللغة',
 
