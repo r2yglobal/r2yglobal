@@ -164,6 +164,6 @@ async function notifyByEmail(msg) {
 }
 
 module.exports = {
-  store, isAuthed, createSession, sessionCookie, safeEqual, readBody, clientIp, clean, notifyByEmail,
+  redis, redisConfig, parseCookies, store, isAuthed, createSession, sessionCookie, safeEqual, readBody, clientIp, clean, notifyByEmail,
   SESSION_HOURS,
 };

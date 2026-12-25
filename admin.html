@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Inbox — R2Y Global admin</title>
+  <title>R2Y Global admin</title>
   <meta name="theme-color" content="#150c06">
   <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/assets/favicon-96.png?v=3" type="image/png" sizes="96x96">
@@ -13,16 +13,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Readex+Pro:wght@400;500&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=2">
-  <link rel="stylesheet" href="/css/admin.css?v=2">
+  <link rel="stylesheet" href="/css/style.css?v=dc1a8282">
+  <link rel="stylesheet" href="/css/portal.css?v=84d9931b">
+  <link rel="stylesheet" href="/css/admin.css?v=09b3d687">
 </head>
 <body class="admin">
   <!-- Sign in -->
   <section class="adm-login" id="view-login" hidden>
     <form class="adm-card" id="login-form">
       <span class="logo-mark" aria-hidden="true"><b>R2Y<sup>®</sup></b><small>GLOBAL</small></span>
-      <h1>Message inbox</h1>
-      <p class="adm-muted" id="login-note">Sign in to read messages sent from the website.</p>
+      <h1>R2Y admin</h1>
+      <p class="adm-muted" id="login-note">Sign in to manage orders, invoices, clients and messages.</p>
       <div class="field">
         <label for="pw">Admin password</label>
         <input id="pw" name="password" type="password" autocomplete="current-password" required>
@@ -37,18 +38,22 @@
   <section class="adm-app" id="view-app" hidden>
     <header class="adm-top">
       <a href="/" class="logo" aria-label="R2Y Global website"><span class="logo-mark"><b>R2Y<sup>®</sup></b><small>GLOBAL</small></span></a>
-      <h1>Messages</h1>
+      <nav class="adm-nav" id="adm-nav" aria-label="Admin sections">
+        <a href="#overview">Overview</a><a href="#orders">Orders</a><a href="#invoices">Invoices</a><a href="#clients">Clients</a><a href="#messages">Messages <b id="nav-unread" hidden></b></a><a href="#settings">Settings</a>
+      </nav>
       <div class="adm-top__actions">
-        <button class="adm-btn" type="button" id="btn-refresh">Refresh</button>
-        <button class="adm-btn" type="button" id="btn-export">Export CSV</button>
         <button class="adm-btn" type="button" id="btn-logout">Sign out</button>
       </div>
     </header>
 
     <div class="adm-banner" id="storage-banner" hidden>
-      Message storage isn’t connected, so new messages won’t be kept. In Vercel, open your project → Storage → connect <b>Upstash for Redis</b>, then redeploy.
+      Storage isn’t connected, so messages, clients, orders and invoices can’t be kept. In Vercel, open your project → Storage → connect <b>Upstash for Redis</b>, then redeploy.
     </div>
 
+    <main id="shop"></main>
+
+    <div id="inbox" hidden>
+    <div class="adm-head"><h1>Messages</h1><div class="adm-actions"><button class="adm-btn" type="button" id="btn-refresh">Refresh</button><button class="adm-btn" type="button" id="btn-export">Export CSV</button></div></div>
     <div class="adm-stats" id="stats"></div>
 
     <div class="adm-toolbar">
@@ -64,9 +69,13 @@
       <ul class="adm-list" id="list" aria-label="Messages"></ul>
       <article class="adm-detail" id="detail" aria-live="polite"></article>
     </div>
+    </div>
   </section>
 
+  <dialog class="adm-dialog" id="dialog"></dialog>
   <div class="adm-toast" id="toast" role="status" hidden></div>
-  <script src="/js/admin.js"></script>
+  <script src="/js/portal-i18n.js?v=c7951bf2"></script>
+  <script src="/js/admin-shop.js?v=dd45d5c8"></script>
+  <script src="/js/admin.js?v=54a5548c"></script>
 </body>
 </html>

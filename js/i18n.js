@@ -14,6 +14,7 @@ window.R2Y_I18N = {
     'meta.contact.d': "Ask R2Y Global for a sourcing, inspection or shipping quote from China. Write to us by email, WhatsApp or the contact form in English, French or Arabic.",
     'meta.nf': "Page not found — R2Y Global",
 
+    'nav.account': 'My account', 'meta.account': 'Client account — R2Y Global', 'meta.account.d': 'Sign in to your R2Y Global account to follow your orders, read your invoices and pay them.',
     'nav.home': 'Home', 'nav.services': 'Services', 'nav.about': 'About us', 'nav.blog': 'Blog', 'nav.contact': 'Contact',
     'nav.quote': 'Get a quote', 'nav.menu': 'Menu', 'nav.close': 'Close', 'nav.lang': 'Language',
 
@@ -163,6 +164,7 @@ window.R2Y_I18N = {
     'meta.contact.d': "Demandez un devis de sourcing, d’inspection ou de transport depuis la Chine, par e-mail, WhatsApp ou formulaire, en français, anglais ou arabe.",
     'meta.nf': "Page introuvable — R2Y Global",
 
+    'nav.account': 'Mon compte', 'meta.account': 'Espace client — R2Y Global', 'meta.account.d': 'Connectez-vous à votre compte R2Y Global pour suivre vos commandes, consulter vos factures et les régler.',
     'nav.home': 'Accueil', 'nav.services': 'Services', 'nav.about': 'À propos', 'nav.blog': 'Blog', 'nav.contact': 'Contact',
     'nav.quote': 'Demander un devis', 'nav.menu': 'Menu', 'nav.close': 'Fermer', 'nav.lang': 'Langue',
 
@@ -312,6 +314,7 @@ window.R2Y_I18N = {
     'meta.contact.d': "اطلب من R2Y Global عرض سعر للتوريد أو الفحص أو الشحن من الصين. راسلنا بالبريد الإلكتروني أو واتساب أو نموذج التواصل بالعربية أو الفرنسية أو الإنجليزية.",
     'meta.nf': "الصفحة غير موجودة — R2Y Global",
 
+    'nav.account': 'حسابي', 'meta.account': 'حساب العميل — R2Y Global', 'meta.account.d': 'سجّل الدخول إلى حسابك في R2Y Global لمتابعة طلباتك والاطلاع على فواتيرك ودفعها.',
     'nav.home': 'الرئيسية', 'nav.services': 'الخدمات', 'nav.about': 'من نحن', 'nav.blog': 'المدونة', 'nav.contact': 'تواصل معنا',
     'nav.quote': 'اطلب عرض سعر', 'nav.menu': 'القائمة', 'nav.close': 'إغلاق', 'nav.lang': 'اللغة',
 

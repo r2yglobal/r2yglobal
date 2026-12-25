@@ -96,7 +96,7 @@ function graph({ page, path, lang, t, post }) {
 }
 
 function seo(o) {
-  const { path, lang, title, desc, image = OG, post } = o, url = abs(path, lang);
+  const { path, lang, title, desc, image = OG, post, noindex } = o, url = abs(path, lang);
   if (title.length >= 70) throw new Error(`Title too long (${title.length}, keep it under 70): ${title}`);
   if (desc.length > 160) throw new Error(`Description too long (${desc.length}, keep it within 160): ${desc}`);
   return [
@@ -114,6 +114,7 @@ function seo(o) {
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
     `<meta property="og:locale" content="${LOCALE[lang]}">`,
+    ...(noindex ? ['<meta name="robots" content="noindex">'] : []),
     ...(post ? [`<meta property="article:published_time" content="${post.date}">`] : []),
     '<meta name="twitter:card" content="summary_large_image">',
     `<script type="application/ld+json">${JSON.stringify(graph(o)).replace(/</g, '\\u003c')}</script>`,
@@ -196,6 +197,8 @@ for (const lang of CODES) {
     write(`${dir}${tpl}.html`, render(tpl, { page, path, lang, t, title: t(`meta.${page}`), desc: t(`meta.${page}.d`) }, page === 'blog' ? blogParts(lang, t) : {}));
     map.push({ path, lang });
   }
+  // The client account: a private page, so it stays out of the sitemap and search results
+  write(`${dir}account.html`, render('account', { page: 'account', path: '/account', lang, t, title: t('meta.account'), desc: t('meta.account.d'), noindex: true }, { whatsapp: SITE.whatsapp }));
   for (const post of POSTS) {
     const c = post[lang], path = postPath(post);
     write(`${dir}blog/${post.slug}.html`, render('article', { page: 'blog', path, lang, t, post, title: withName(c.title), desc: c.excerpt, image: img(post.img, 1200, 630) }, articleParts(post, lang, t)));
@@ -203,6 +206,9 @@ for (const lang of CODES) {
   }
 }
 { const t = translate('en'); write('404.html', render('404', { page: '', path: '/', lang: 'en', t, title: t('meta.nf'), notFound: true })); }
+
+// Hand-written pages: only refresh the ?v= of their css and js
+for (const f of ['admin.html', 'invoice.html']) write(f, read(f).replace(/"(\/(?:js|css)\/[\w-]+\.(?:js|css))(?:\?v=\w+)?"/g, (m, p) => `"${versioned(p)}"`));
 
 /* ---------------- sitemap.xml and llms.txt ---------------- */
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>

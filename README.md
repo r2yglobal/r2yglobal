@@ -8,6 +8,8 @@ sourcing, quality control, import-export and door-to-door shipping from China.
 - Arabic switches the whole layout to right-to-left
 - Blog with 6 articles in 3 languages
 - "Send us a message" form → private admin inbox at `/admin`
+- Client accounts at `/account`: orders, tracking from processing to delivered, invoices
+- Admin panel at `/admin`: clients, orders, invoices that fill themselves in, bank details, messages
 
 ## Pages
 
@@ -21,7 +23,9 @@ English is at the addresses below, French under `/fr` and Arabic under `/ar` (fo
 | `/blog` | `templates/blog.html` |
 | `/blog/<article>` | `templates/article.html` |
 | `/contact` | `templates/contact.html` — contact details, map and message form |
-| `/admin` | `admin.html` — message inbox (password protected, not generated) |
+| `/account` | `templates/account.html` — client sign-in and dashboard (`js/portal.js`, text in `js/portal-i18n.js`) |
+| `/invoice?id=…` | `invoice.html` — one invoice as an A4 page, for its client and the admin (not generated) |
+| `/admin` | `admin.html` — orders, invoices, clients, messages, settings (password protected, not generated) |
 
 ## Edit the content
 
@@ -58,13 +62,22 @@ Do not edit those files by hand: the next build replaces them.
 
 See `.env.example` for every variable.
 
+## Accounts, orders and invoices
+
+- Records live in the same Upstash Redis database as the messages. Without it, nobody can sign up.
+- **First step on the live site:** `/admin` → Settings → add the bank details. Invoices can't be sent without them
+  (or without an online payment link on the invoice).
+- A sent invoice is locked and keeps the bank details it was sent with. Move it back to draft to change it.
+- The site does not email clients. The admin sends invoice and password links by WhatsApp or email.
+- Still to do: Airwallex online payment. Until then, "Online payment link" on an invoice accepts any https link.
+
 ## Preview locally
 
-No Node.js needed to look at the site (only to rebuild pages):
-
 ```bash
-python3 dev_server.py
+node tools/dev.mjs           # the whole site with the real /api code, on http://localhost:3000
+node tools/demo.mjs          # adds a sample client, orders and invoices (sign-in details are in that file)
+node tools/test-shop.mjs     # checks accounts, privacy between clients, orders, invoices and payments
 ```
 
-Open http://127.0.0.1:3000. The local admin password is `admin123` unless you set `ADMIN_PASSWORD`.
-Local messages are saved in `.data/messages.json` (ignored by git).
+The local admin password is `admin123` unless you set `ADMIN_PASSWORD`.
+Local records are saved in `.data/db.json` (ignored by git; delete the file to start again).

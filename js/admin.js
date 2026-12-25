@@ -1,4 +1,4 @@
-/* R2Y Global — admin inbox for "Send us a message" submissions. */
+/* R2Y Global — admin sign-in, and the inbox for "Send us a message" submissions. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -53,6 +53,7 @@
   async function showApp() {
     $('view-login').hidden = true;
     $('view-app').hidden = false;
+    document.dispatchEvent(new Event('r2y:admin')); // admin-shop.js loads orders, invoices and clients
     await load();
     clearInterval(timer);
     timer = setInterval(() => load(true), 60000);
@@ -96,7 +97,9 @@
     $('stats').innerHTML = [
       [messages.length, 'Total messages'], [counts.new, 'Unread'], [week, 'Last 7 days'], [counts.archived, 'Archived'],
     ].map(([n, l]) => `<div class="adm-stat"><b>${n}</b><span>${l}</span></div>`).join('');
-    document.title = counts.new ? `(${counts.new}) Inbox — R2Y Global admin` : 'Inbox — R2Y Global admin';
+    document.title = `${counts.new ? `(${counts.new}) ` : ''}R2Y Global admin`;
+    $('nav-unread').textContent = counts.new;
+    $('nav-unread').hidden = !counts.new;
 
     const list = filtered();
     $('list').innerHTML = list.length
@@ -211,7 +214,8 @@
   $('btn-logout').addEventListener('click', async () => {
     await api('/api/admin/login', { method: 'DELETE' }).catch(() => {});
     messages = [];
-    showLogin('Signed out. Sign in again to read messages.');
+    document.dispatchEvent(new Event('r2y:signout'));
+    showLogin('Signed out. Sign in again to continue.');
   });
   $('btn-export').addEventListener('click', () => {
     const cols = ['createdAt', 'status', 'name', 'email', 'phone', 'company', 'country', 'service', 'lang', 'message'];
